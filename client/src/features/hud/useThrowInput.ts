@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { classroomAudio } from '../../audio';
 import { emitChargeCancel, emitChargeStart } from '../../services/socket/socketClient';
 import { useGameStore } from '../../stores/gameStore';
 
 export interface ThrowInputHandlers {
   readonly isHolding: boolean;
-  readonly onPointerDown: () => void;
+  readonly onPointerDown: (e: ReactPointerEvent<HTMLElement>) => void;
   readonly onPointerUp: () => void;
   readonly onPointerCancel: () => void;
 }
@@ -74,9 +74,23 @@ export function useThrowInput(disabled: boolean): ThrowInputHandlers {
     };
   }, [beginHold, endHold]);
 
+  const handlePointerDown = useCallback(
+    (e: ReactPointerEvent<HTMLElement>) => {
+      if (typeof e.currentTarget.setPointerCapture === 'function' && e.pointerId !== undefined) {
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore synthetic test events without active pointerId
+        }
+      }
+      beginHold();
+    },
+    [beginHold],
+  );
+
   return {
     isHolding,
-    onPointerDown: beginHold,
+    onPointerDown: handlePointerDown,
     onPointerUp: endHold,
     onPointerCancel: endHold,
   };

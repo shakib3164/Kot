@@ -17,7 +17,7 @@ export function ThrowControlDock() {
   const roundEnded = match?.teacher.state === 'ROUND_END';
   const disabled = !localPlayer || isCaught || roundEnded;
 
-  const { isHolding, onPointerDown, onPointerUp, onPointerCancel } = useThrowInput(disabled);
+  const { onPointerDown, onPointerUp, onPointerCancel } = useThrowInput(disabled);
   const barRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -77,11 +77,8 @@ export function ThrowControlDock() {
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
-        onPointerLeave={onPointerUp}
         icon={isCaught ? <AlertTriangle size={22} /> : <Send size={22} strokeWidth={2.5} />}
-        className={`h-[60px] w-full shrink-0 touch-none select-none sm:w-56 ${
-          isHolding ? 'translate-y-[3px]' : ''
-        }`}
+        className="h-[60px] w-full shrink-0 touch-none select-none sm:w-56"
         style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
       >
         {translate(lang, isCaught ? 'hud.caughtLocked' : 'hud.holdToThrow')}

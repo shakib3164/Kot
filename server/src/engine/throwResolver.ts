@@ -4,6 +4,7 @@ import {
   FOLLOW_THROUGH_MS,
   RAGE_THRESHOLD_RATIO,
   WATCHING_GRACE_MS,
+  computeBackbencherSeats,
   getItemSpec,
   pickRandomItemId,
   type ActiveProjectile,
@@ -48,6 +49,29 @@ export interface MutableInternalPlayer {
   disconnectedAtMs: number | null;
   joinedOrder: number;
   reachedTargetAtMs: number | null;
+}
+
+export function makePlayer(
+  id: string, name: string, sessionToken: string,
+  isHost: boolean, isBot: boolean, joinedOrder: number, rareOn: boolean, rng: RngFn,
+): MutableInternalPlayer {
+  const nextItemId = pickRandomItemId(rareOn, rng);
+  return {
+    id, name, isHost, isBot, connected: true, seatIndex: 0, row: 3, xNorm: 0.5,
+    score: 0, poseState: 'IDLE', nextItemId, chargeStartedAtMs: null,
+    requiredChargeMs: getItemSpec(nextItemId).chargeMs, followThroughEndsAtMs: null,
+    throwsLanded: 0, rareHits: 0, caughtCount: 0, sessionToken,
+    disconnectedAtMs: null, joinedOrder, reachedTargetAtMs: null,
+  };
+}
+
+export function reassignPlayerSeats(players: MutableInternalPlayer[]): void {
+  players.sort((a, b) => a.joinedOrder - b.joinedOrder);
+  const seatMap = new Map(computeBackbencherSeats(players.map((p) => p.id)).map((s) => [s.playerId, s]));
+  for (const p of players) {
+    const s = seatMap.get(p.id);
+    if (s) { p.seatIndex = s.seatIndex; p.row = s.row; p.xNorm = s.xNorm; }
+  }
 }
 
 export interface StepResolution {

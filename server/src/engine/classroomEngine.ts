@@ -1,6 +1,6 @@
 import {
   CATCH_PENALTY_POINTS, DEFAULT_ROOM_SETTINGS, MAX_PLAYERS, MIN_PLAYERS, RECONNECT_GRACE_MS,
-  computeBackbencherSeats, getItemSpec, pickRandomItemId,
+  getItemSpec, pickRandomItemId,
   type ActiveProjectile, type ErrorCode, type MatchSummaryPayload, type PlayerCaughtPayload,
   type RoomPhase, type RoomSettings, type RoundCaughtRecord, type RoundSummaryPayload,
   type RoundThrowRecord, type TeacherStateChangedPayload, type ThrowImpactPayload,
@@ -9,7 +9,10 @@ import {
 import { buildMatchSummary, buildRoundSummary } from './awards';
 import type { RngFn } from './rng';
 import { advanceTeacherState, createWritingState, type InternalTeacherState } from './teacherMachine';
-import { resolvePlayerChargesAndProjectiles, type MutableInternalPlayer } from './throwResolver';
+import {
+  makePlayer, reassignPlayerSeats, resolvePlayerChargesAndProjectiles,
+  type MutableInternalPlayer,
+} from './throwResolver';
 
 export interface ClassroomRoomState {
   roomCode: string;
@@ -43,27 +46,8 @@ export interface EngineStepEvents {
   matchEnded: MatchSummaryPayload | null;
 }
 
-function makePlayer(
-  id: string, name: string, sessionToken: string,
-  isHost: boolean, isBot: boolean, joinedOrder: number, rareOn: boolean, rng: RngFn,
-): MutableInternalPlayer {
-  const nextItemId = pickRandomItemId(rareOn, rng);
-  return {
-    id, name, isHost, isBot, connected: true, seatIndex: 0, row: 3, xNorm: 0.5,
-    score: 0, poseState: 'IDLE', nextItemId, chargeStartedAtMs: null,
-    requiredChargeMs: getItemSpec(nextItemId).chargeMs, followThroughEndsAtMs: null,
-    throwsLanded: 0, rareHits: 0, caughtCount: 0, sessionToken,
-    disconnectedAtMs: null, joinedOrder, reachedTargetAtMs: null,
-  };
-}
-
 export function reassignSeats(room: ClassroomRoomState): void {
-  room.players.sort((a, b) => a.joinedOrder - b.joinedOrder);
-  const seatMap = new Map(computeBackbencherSeats(room.players.map((p) => p.id)).map((s) => [s.playerId, s]));
-  for (const p of room.players) {
-    const s = seatMap.get(p.id);
-    if (s) { p.seatIndex = s.seatIndex; p.row = s.row; p.xNorm = s.xNorm; }
-  }
+  reassignPlayerSeats(room.players);
 }
 
 export function createRoomState(

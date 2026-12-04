@@ -41,7 +41,8 @@ This file is the live execution tracker for **Kot!**. `scripts/check-docs.mjs` v
 | `UI-01` | 5 | `ui` | [`UI-01-lobby-and-tutorial.md`](./plan/ui/UI-01-lobby-and-tutorial.md) | `FND-02`, `FND-03`, `ENG-02`, `ENG-03`, `AUD-01` | `PD-01`, `PD-03`, `PD-05` | `[x]` |
 | `UI-02` | 5 | `ui` | [`UI-02-hud-and-responsive.md`](./plan/ui/UI-02-hud-and-responsive.md) | `FND-02`, `FND-03`, `ENG-02`, `GFX-02`, `AUD-01` | `PD-04`, `PD-05` | `[x]` |
 | `UI-03` | 6 | `ui` | [`UI-03-round-and-match-end.md`](./plan/ui/UI-03-round-and-match-end.md) | `UI-01`, `UI-02` | `PD-02` | `[x]` |
-| `REL-01` | 7 | `release` | [`REL-01-qa-and-render-deploy.md`](./plan/release/REL-01-qa-and-render-deploy.md) | `ENG-02`, `ENG-03`, `GFX-02`, `AUD-01`, `UI-03` | `PD-06` | `[ ]` |
+| `REL-00` | 7 | `release` | [`REL-00-playtest-and-bugfix.md`](./plan/release/REL-00-playtest-and-bugfix.md) | `UI-03` | — | `[~]` |
+| `REL-01` | 8 | `release` | [`REL-01-qa-and-render-deploy.md`](./plan/release/REL-01-qa-and-render-deploy.md) | `REL-00`, `ENG-02`, `ENG-03`, `GFX-02`, `AUD-01`, `UI-03` | `PD-06` | `[ ]` |
 
 ---
 
@@ -66,7 +67,8 @@ flowchart TD
   AUD01 --> UI02
   UI01 --> UI03["Wave 6: UI-03 Round & Match End"]
   UI02 --> UI03
-  UI03 --> REL01["Wave 7: REL-01 QA & Render Deploy"]
+  UI03 --> REL00["Wave 7: REL-00 Playtest & Bugfix"]
+  REL00 --> REL01["Wave 8: REL-01 QA & Render Deploy"]
 ```
 
 ---

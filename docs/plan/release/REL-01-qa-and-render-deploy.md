@@ -2,9 +2,9 @@
 
 - **ID:** `REL-01`
 - **Slug:** `REL-01-qa-and-render-deploy`
-- **Wave:** `7`
+- **Wave:** `8`
 - **Domain:** `release`
-- **Depends:** `ENG-02`, `ENG-03`, `GFX-02`, `AUD-01`, `UI-03`
+- **Depends:** `REL-00`, `ENG-02`, `ENG-03`, `GFX-02`, `AUD-01`, `UI-03`
 - **Requires Decisions:** `PD-06`
 - **Status:** `[ ]`
 

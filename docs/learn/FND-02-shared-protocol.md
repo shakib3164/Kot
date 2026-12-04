@@ -1,18 +1,19 @@
 # Learner Note — FND-02: Shared Protocol, 17-Item Catalog & Zod Contract Lock
 
 ## 1. What Was Built
-Implemented the complete `@kot/shared` contract package (`constants.ts`, `types.ts`, `items.ts`, `seating.ts`, `events.ts`, `schemas.ts`) establishing the **Contract Lock** for all downstream engine, 2D canvas, audio, and UI chunks.
+Implemented the `@kot/shared` Contract Lock (`shared/src/`), providing a single source of truth for game constants, difficulty presets, the 17-item Common/Rare backpack catalog, pure backbencher seating layout math (`Row 3 -> Row 2 -> Row 1`), typed Socket.IO event interfaces, and runtime Zod validation schemas.
 
 ## 2. Key Design & Engineering Decisions
-- **Single Source of Truth for Seating & Items:** Placed `computeBackbencherSeats` (`Row 3 -> Row 2 -> Row 1`, `[0.5]`, `[1/3, 2/3]`, `[1/6, 1/2, 5/6]`) and `pickRandomItemId` in `@kot/shared` so the server engine, waiting-room bench preview, and 2D classroom canvas share identical coordinate math and item metadata.
-- **Strict Socket.IO + Zod Contract Parity:** Every `ClientToServerEvents` payload has a matching runtime Zod schema (`roomCreateSchema`, `roomJoinSchema`, `roomSettingsSchema`, `throwTimingSchema`, `clockPingSchema`) and every event name is checked by `scripts/check-docs.mjs` against `docs/NETWORK_PROTOCOL.md`.
+- **Injected RNG in `pickRandomItemId`:** Accepting an optional `rng: () => number` parameter lets production code use `Math.random` while unit tests and deterministic engine runs inject exact sequences.
+- **Normalized Bench Coordinates (`xNorm`):** Returning `[0.5]`, `[1/3, 2/3]`, and `[1/6, 0.5, 5/6]` keeps `@kot/shared` completely free of pixel/canvas dimensions while allowing `GFX-01` and `UI-01` to project the exact same seating layout at any scale.
+- **Strict Zod Pre-Processing:** `playerNameSchema` trims whitespace before checking `min(1)` and `max(18)`, and `roomCodeSchema` trims and uppercases codes before regex matching `^[A-Z0-9]{4,6}$`.
 
 ## 3. Tricky Edge Cases & How We Solved Them
-- **Rare-OFF Fallback:** `pickRandomItemId(false, rng)` guarantees `Common`-only (`1.8s`, `+1 pt`) drops regardless of RNG roll, while `rareItemsEnabled = true` applies the `80/20` tier split before uniformly sampling within the chosen pool.
-- **Input Sanitization at Schema Boundary:** `roomJoinSchema` trims and uppercases `roomCode` (`4–6` chars) and `playerNameSchema` trims whitespace before checking `min(1)` / `max(18)`, rejecting blank-space names cleanly.
+- **`noUncheckedIndexedAccess` Safety:** Array lookups like `ROW_ORDER[rowIdx]` and `pool[index]` are guarded with explicit `undefined` checks or safe fallbacks so strict TypeScript compiles cleanly without non-null assertions (`!`).
+- **Protocol Drift Prevention:** `scripts/check-docs.mjs` parses every event key in `shared/src/events.ts` and verifies it is documented in `docs/NETWORK_PROTOCOL.md`.
 
 ## 4. How Layers Connect
-`@kot/shared` imports only `zod` and is imported by both `@kot/server` (`engine/`, `bots/`, `transport/`) and `@kot/client` (`services/socket/`, `stores/`, `game/`, `audio/`, `features/`).
+Both `@kot/client` and `@kot/server` import types, constants, seating math, and Zod schemas exclusively from `@kot/shared`, while `@kot/shared` imports only `zod`.
 
 ## 5. Verification & Takeaway Rule
-`npm run check` passed (`16/16` Vitest tests including `11` new `@kot/shared` tests, `typecheck`, `lint`, and `check:docs`). **Takeaway:** Locking shared types, Zod schemas, and seating/item math before building the engine or UI prevents payload drift across parallel waves.
+Verified `npm run check` (`typecheck`, `lint`, `15/15` Vitest tests including `seating.test.ts` and `items-and-schemas.test.ts`, and `check:docs`) passes with `0` errors and `0` warnings. **Takeaway:** Locking shared types, Zod schemas, and seating math early lets Wave 3–5 engine, rendering, and UI chunks build in parallel without contract mismatches.

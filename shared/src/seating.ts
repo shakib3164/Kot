@@ -1,7 +1,9 @@
-import { MAX_PLAYERS, MAX_PLAYERS_PER_ROW } from './constants.js';
-import type { SeatAssignment, SeatRow } from './types.js';
+import { MAX_PLAYERS, MAX_SEATS_PER_ROW } from './constants';
+import type { BenchRow, SeatAssignment } from './types';
 
-const ROW_X_SLOTS: Readonly<Record<1 | 2 | 3, readonly number[]>> = {
+const ROW_ORDER: readonly BenchRow[] = [3, 2, 1];
+
+const HORIZONTAL_LAYOUTS: Readonly<Record<1 | 2 | 3, readonly number[]>> = {
   1: [0.5],
   2: [1 / 3, 2 / 3],
   3: [1 / 6, 0.5, 5 / 6],
@@ -9,48 +11,38 @@ const ROW_X_SLOTS: Readonly<Record<1 | 2 | 3, readonly number[]>> = {
 
 /**
  * Computes backbencher seating order: Row 3 (back) -> Row 2 (middle) -> Row 1 (front),
- * max 3 per row, spaced evenly horizontally within each occupied row.
+ * max 3 students per row, evenly spaced horizontally within each occupied row.
  */
 export function computeBackbencherSeats(playerIds: readonly string[]): SeatAssignment[] {
-  const capped = playerIds.slice(0, MAX_PLAYERS);
-  const rowBuckets: Record<SeatRow, string[]> = {
-    3: [],
-    2: [],
-    1: [],
-  };
-
-  for (let i = 0; i < capped.length; i += 1) {
-    const id = capped[i];
-    if (!id) {
-      continue;
-    }
-    const rowOrder = Math.floor(i / MAX_PLAYERS_PER_ROW);
-    const row: SeatRow = rowOrder === 0 ? 3 : rowOrder === 1 ? 2 : 1;
-    rowBuckets[row].push(id);
-  }
-
+  const cappedIds = playerIds.slice(0, MAX_PLAYERS);
   const assignments: SeatAssignment[] = [];
-  let seatIndex = 0;
 
-  for (const row of [3, 2, 1] as const) {
-    const occupants = rowBuckets[row];
-    const count = occupants.length as 0 | 1 | 2 | 3;
-    if (count === 0) {
+  for (let rowIdx = 0; rowIdx < ROW_ORDER.length; rowIdx++) {
+    const row = ROW_ORDER[rowIdx];
+    if (row === undefined) {
       continue;
     }
-    const slots = ROW_X_SLOTS[count];
-    for (let i = 0; i < occupants.length; i += 1) {
-      const playerId = occupants[i];
-      const xNorm = slots[i];
-      if (playerId !== undefined && xNorm !== undefined) {
-        assignments.push({
-          playerId,
-          seatIndex,
-          row,
-          xNorm,
-        });
-        seatIndex += 1;
+    const start = rowIdx * MAX_SEATS_PER_ROW;
+    const rowPlayers = cappedIds.slice(start, start + MAX_SEATS_PER_ROW);
+    if (rowPlayers.length === 0) {
+      continue;
+    }
+
+    const count = rowPlayers.length as 1 | 2 | 3;
+    const xPositions = HORIZONTAL_LAYOUTS[count];
+
+    for (let colIdx = 0; colIdx < rowPlayers.length; colIdx++) {
+      const playerId = rowPlayers[colIdx];
+      const xNorm = xPositions[colIdx];
+      if (playerId === undefined || xNorm === undefined) {
+        continue;
       }
+      assignments.push({
+        playerId,
+        seatIndex: start + colIdx,
+        row,
+        xNorm,
+      });
     }
   }
 

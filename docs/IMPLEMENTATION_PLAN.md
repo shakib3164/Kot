@@ -79,7 +79,7 @@ Every completed (`[x]`) chunk must append a row here and include its learner not
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-04 | `DOC-00` | `stage-0` | Generated `AGENTS.md`, full `docs/` specification tree, 6 screen specs, 14 wave-ordered chunk plans, and seeded `PD-01`..`PD-06` for human sign-off. | [`DOC-00-documentation.md`](./learn/DOC-00-documentation.md) |
 | 2026-12-04 | `FND-01` | `feat/FND-01-scaffold-and-tooling` | Scaffolded npm workspaces (`shared`, `client`, `server`), strict TypeScript, custom ESLint boundary/no-emoji plugin, Vitest, `check-docs.mjs`, pre-push hook, and CI. | [`FND-01-scaffold-and-tooling.md`](./learn/FND-01-scaffold-and-tooling.md) |
-| 2026-12-04 | `FND-02` | `feat/FND-02-shared-protocol` | Implemented `@kot/shared` constants, 17-item catalog, backbencher seating math, typed Socket.IO contracts, and Zod validators (Contract Lock). | [`FND-02-shared-protocol.md`](./learn/FND-02-shared-protocol.md) |
+| 2026-12-04 | `FND-02` | `feat/FND-02-shared-protocol` | Implemented `@kot/shared` Contract Lock: constants, 17-item catalog, backbencher seating math, typed Socket.IO events, Zod validators, and unit tests. | [`FND-02-shared-protocol.md`](./learn/FND-02-shared-protocol.md) |
 
 ---
 

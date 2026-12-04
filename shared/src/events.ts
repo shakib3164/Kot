@@ -1,18 +1,33 @@
 import type {
+  BenchRow,
   ErrorCode,
   ItemId,
   ItemTier,
-  Language,
+  LanguageCode,
   MatchSnapshot,
   MatchSummaryPayload,
   RoomSettings,
   RoomSnapshot,
   RoundSummaryPayload,
-  SeatRow,
   TeacherState,
-} from './types.js';
+} from './types';
 
-export interface RoomActionAck {
+export type EmptyPayload = Record<string, never>;
+
+export interface RoomCreatePayload {
+  readonly playerName: string;
+  readonly lang: LanguageCode;
+  readonly settings?: Partial<RoomSettings>;
+}
+
+export interface RoomJoinPayload {
+  readonly roomCode: string;
+  readonly playerName: string;
+  readonly lang: LanguageCode;
+  readonly sessionToken?: string;
+}
+
+export interface RoomJoinAck {
   readonly ok: boolean;
   readonly roomCode?: string;
   readonly playerId?: string;
@@ -21,35 +36,18 @@ export interface RoomActionAck {
   readonly error?: ErrorCode;
 }
 
-export interface SimpleActionAck {
+export interface SimpleAck {
   readonly ok: boolean;
   readonly error?: ErrorCode;
 }
 
-export interface ClockPingAck {
+export interface ClientTimestampPayload {
+  readonly clientSentMs: number;
+}
+
+export interface ClockPongPayload {
   readonly clientSentMs: number;
   readonly serverNowMs: number;
-}
-
-export interface RoomCreatePayload {
-  readonly playerName: string;
-  readonly lang: Language;
-  readonly settings?: Partial<RoomSettings>;
-}
-
-export interface RoomJoinPayload {
-  readonly roomCode: string;
-  readonly playerName: string;
-  readonly lang: Language;
-  readonly sessionToken?: string;
-}
-
-export interface ThrowTimingPayload {
-  readonly clientSentMs: number;
-}
-
-export interface ClockPingPayload {
-  readonly clientSentMs: number;
 }
 
 export interface TeacherStateChangedPayload {
@@ -65,7 +63,7 @@ export interface ThrowLaunchedPayload {
   readonly projectileId: string;
   readonly throwerId: string;
   readonly seatIndex: number;
-  readonly row: SeatRow;
+  readonly row: BenchRow;
   readonly xNorm: number;
   readonly itemId: ItemId;
   readonly tier: ItemTier;
@@ -97,19 +95,16 @@ export interface RoomErrorPayload {
 }
 
 export interface ClientToServerEvents {
-  'room:create': (payload: RoomCreatePayload, ack?: (res: RoomActionAck) => void) => void;
-  'room:join': (payload: RoomJoinPayload, ack?: (res: RoomActionAck) => void) => void;
-  'room:leave': (payload: Record<string, never>) => void;
+  'room:create': (payload: RoomCreatePayload, ack: (res: RoomJoinAck) => void) => void;
+  'room:join': (payload: RoomJoinPayload, ack: (res: RoomJoinAck) => void) => void;
+  'room:leave': (payload: EmptyPayload) => void;
   'room:updateSettings': (payload: RoomSettings) => void;
-  'room:startMatch': (
-    payload: Record<string, never>,
-    ack?: (res: SimpleActionAck) => void,
-  ) => void;
-  'throw:chargeStart': (payload: ThrowTimingPayload) => void;
-  'throw:chargeCancel': (payload: ThrowTimingPayload) => void;
-  'round:next': (payload: Record<string, never>) => void;
-  'match:playAgain': (payload: Record<string, never>) => void;
-  'clock:ping': (payload: ClockPingPayload, ack?: (res: ClockPingAck) => void) => void;
+  'room:startMatch': (payload: EmptyPayload, ack: (res: SimpleAck) => void) => void;
+  'throw:chargeStart': (payload: ClientTimestampPayload) => void;
+  'throw:chargeCancel': (payload: ClientTimestampPayload) => void;
+  'round:next': (payload: EmptyPayload) => void;
+  'match:playAgain': (payload: EmptyPayload) => void;
+  'clock:ping': (payload: ClientTimestampPayload, ack: (res: ClockPongPayload) => void) => void;
 }
 
 export interface ServerToClientEvents {

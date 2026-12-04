@@ -1,42 +1,35 @@
 import { z } from 'zod';
-import { DIFFICULTY_OPTIONS, TARGET_SCORE_OPTIONS } from './constants.js';
+import type { TargetScore } from './types';
 
 export const languageSchema = z.enum(['en', 'bn']);
+
+export const targetScoreSchema = z.union([
+  z.literal(5),
+  z.literal(10),
+  z.literal(15),
+  z.literal(20),
+]) satisfies z.ZodType<TargetScore>;
+
+export const teacherDifficultySchema = z.enum(['chill', 'normal', 'strict']);
+
+export const roomSettingsSchema = z.object({
+  targetScore: targetScoreSchema,
+  rareItemsEnabled: z.boolean(),
+  difficulty: teacherDifficultySchema,
+  botsEnabled: z.boolean(),
+});
 
 export const playerNameSchema = z
   .string()
   .trim()
   .min(1, 'Player name is required')
-  .max(18, 'Player name must be 18 characters or fewer');
+  .max(18, 'Player name must be at most 18 characters');
 
 export const roomCodeSchema = z
   .string()
   .trim()
   .toUpperCase()
   .regex(/^[A-Z0-9]{4,6}$/, 'Room code must be 4-6 alphanumeric characters');
-
-export const targetScoreSchema = z.union([
-  z.literal(TARGET_SCORE_OPTIONS[0]),
-  z.literal(TARGET_SCORE_OPTIONS[1]),
-  z.literal(TARGET_SCORE_OPTIONS[2]),
-  z.literal(TARGET_SCORE_OPTIONS[3]),
-]);
-
-export const difficultySchema = z.enum(DIFFICULTY_OPTIONS);
-
-export const roomSettingsSchema = z.object({
-  targetScore: targetScoreSchema,
-  rareItemsEnabled: z.boolean(),
-  difficulty: difficultySchema,
-  botsEnabled: z.boolean(),
-});
-
-export const DEFAULT_ROOM_SETTINGS = {
-  targetScore: 10,
-  rareItemsEnabled: true,
-  difficulty: 'normal',
-  botsEnabled: false,
-} as const;
 
 export const roomCreateSchema = z.object({
   playerName: playerNameSchema,
@@ -51,12 +44,8 @@ export const roomJoinSchema = z.object({
   sessionToken: z.string().min(8).max(128).optional(),
 });
 
-export const emptyObjectSchema = z.object({}).strict().default({});
+export const emptyPayloadSchema = z.object({});
 
-export const throwTimingSchema = z.object({
-  clientSentMs: z.number().finite().nonnegative(),
-});
-
-export const clockPingSchema = z.object({
+export const clientTimestampSchema = z.object({
   clientSentMs: z.number().finite().nonnegative(),
 });

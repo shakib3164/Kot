@@ -1,13 +1,22 @@
-import type { DIFFICULTY_OPTIONS, TARGET_SCORE_OPTIONS } from './constants.js';
+export type LanguageCode = 'en' | 'bn';
 
-export type Language = 'en' | 'bn';
-export type TargetScore = (typeof TARGET_SCORE_OPTIONS)[number];
-export type TeacherDifficulty = (typeof DIFFICULTY_OPTIONS)[number];
+export type TargetScore = 5 | 10 | 15 | 20;
 
-export type RoomPhase = 'WAITING' | 'IN_MATCH' | 'ROUND_END' | 'MATCH_END';
-export type TeacherState = 'WRITING' | 'TELEGRAPH' | 'FAKEOUT' | 'WATCHING' | 'SCOLDING';
-export type StudentState = 'IDLE' | 'CHARGING' | 'THROWING' | 'CAUGHT';
-export type SeatRow = 1 | 2 | 3;
+export type TeacherDifficulty = 'chill' | 'normal' | 'strict';
+
+export type RoomPhase = 'WAITING' | 'IN_MATCH' | 'MATCH_END';
+
+export type TeacherState =
+  | 'WRITING'
+  | 'TELEGRAPH'
+  | 'FAKEOUT'
+  | 'WATCHING'
+  | 'SCOLDING'
+  | 'ROUND_END';
+
+export type StudentPoseState = 'IDLE' | 'CHARGING' | 'THROWING' | 'CAUGHT';
+
+export type ItemTier = 'common' | 'rare';
 
 export type CommonItemId =
   | 'pen'
@@ -31,15 +40,8 @@ export type RareItemId =
   | 'shoe';
 
 export type ItemId = CommonItemId | RareItemId;
-export type ItemTier = 'common' | 'rare';
 
-export interface ItemDefinition {
-  readonly id: ItemId;
-  readonly tier: ItemTier;
-  readonly points: 1 | 2;
-  readonly chargeMs: 1800 | 2200;
-  readonly audioProfile: 'common' | 'egg' | 'metal' | 'splash' | 'heavy';
-}
+export type BenchRow = 1 | 2 | 3;
 
 export interface RoomSettings {
   readonly targetScore: TargetScore;
@@ -51,7 +53,7 @@ export interface RoomSettings {
 export interface SeatAssignment {
   readonly playerId: string;
   readonly seatIndex: number;
-  readonly row: SeatRow;
+  readonly row: BenchRow;
   readonly xNorm: number;
 }
 
@@ -62,40 +64,37 @@ export interface PlayerPublicState {
   readonly isBot: boolean;
   readonly connected: boolean;
   readonly seatIndex: number;
-  readonly row: SeatRow;
+  readonly row: BenchRow;
   readonly xNorm: number;
   readonly score: number;
-  readonly state: StudentState;
+  readonly poseState: StudentPoseState;
   readonly nextItemId: ItemId;
   readonly chargeStartedAtMs: number | null;
-  readonly requiredChargeMs: number | null;
+  readonly requiredChargeMs: number;
   readonly followThroughEndsAtMs: number | null;
   readonly throwsLanded: number;
   readonly rareHits: number;
   readonly caughtCount: number;
 }
 
-export interface TeacherPublicState {
-  readonly state: TeacherState;
-  readonly stateStartedAtMs: number;
-  readonly stateEndsAtMs: number | null;
-  readonly rageActive: boolean;
-  readonly lastHitAtMs: number | null;
-  readonly lastHitItemId: ItemId | null;
-  readonly bubbleKey: string | null;
-}
-
-export interface ProjectileSnapshot {
+export interface ActiveProjectile {
   readonly projectileId: string;
   readonly throwerId: string;
   readonly seatIndex: number;
-  readonly row: SeatRow;
+  readonly row: BenchRow;
   readonly xNorm: number;
   readonly itemId: ItemId;
   readonly tier: ItemTier;
   readonly launchedAtMs: number;
   readonly impactAtMs: number;
-  readonly voided: boolean;
+}
+
+export interface TeacherSnapshot {
+  readonly state: TeacherState;
+  readonly stateStartedAtMs: number;
+  readonly stateEndsAtMs: number | null;
+  readonly rageActive: boolean;
+  readonly bubbleKey: string | null;
 }
 
 export interface RoomSnapshot {
@@ -110,31 +109,33 @@ export interface RoomSnapshot {
 
 export interface MatchSnapshot {
   readonly roomCode: string;
-  readonly phase: RoomPhase;
   readonly roundNumber: number;
   readonly targetScore: TargetScore;
-  readonly teacher: TeacherPublicState;
+  readonly teacher: TeacherSnapshot;
   readonly players: readonly PlayerPublicState[];
-  readonly projectiles: readonly ProjectileSnapshot[];
+  readonly projectiles: readonly ActiveProjectile[];
   readonly rageActive: boolean;
   readonly serverNowMs: number;
 }
 
 export interface RoundThrowRecord {
-  readonly throwerId: string;
+  readonly playerId: string;
+  readonly playerName: string;
   readonly itemId: ItemId;
-  readonly points: 1 | 2;
+  readonly tier: ItemTier;
+  readonly pointsAwarded: 1 | 2;
 }
 
 export interface RoundCaughtRecord {
   readonly playerId: string;
+  readonly playerName: string;
   readonly penaltyApplied: number;
   readonly newScore: number;
 }
 
 export interface StandingEntry {
   readonly playerId: string;
-  readonly name: string;
+  readonly playerName: string;
   readonly isBot: boolean;
   readonly score: number;
   readonly throwsLanded: number;
@@ -153,20 +154,34 @@ export interface RoundSummaryPayload {
   readonly serverNowMs: number;
 }
 
-export type AwardId = 'topBackbencher' | 'mostScolded' | 'heavyArtillery' | 'sharpshooter';
+export type MatchAwardKey =
+  | 'award.topBackbencher'
+  | 'award.mostScolded'
+  | 'award.heavyArtillery'
+  | 'award.sharpshooter';
 
 export interface MatchAward {
-  readonly awardId: AwardId;
+  readonly key: MatchAwardKey;
   readonly playerId: string;
   readonly playerName: string;
   readonly value: number;
 }
 
+export interface PodiumEntry {
+  readonly rank: 1 | 2 | 3;
+  readonly playerId: string;
+  readonly playerName: string;
+  readonly isBot: boolean;
+  readonly score: number;
+  readonly throwsLanded: number;
+}
+
 export interface MatchSummaryPayload {
   readonly winnerId: string;
+  readonly winnerName: string;
   readonly targetScore: TargetScore;
   readonly roundCount: number;
-  readonly podium: readonly StandingEntry[];
+  readonly podium: readonly PodiumEntry[];
   readonly awards: readonly MatchAward[];
   readonly standings: readonly StandingEntry[];
   readonly serverNowMs: number;

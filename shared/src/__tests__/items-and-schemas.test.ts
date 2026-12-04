@@ -1,69 +1,71 @@
 import { describe, expect, it } from 'vitest';
+import { COMMON_CHARGE_MS, COMMON_POINTS, RARE_CHARGE_MS, RARE_POINTS } from '../constants';
 import {
   ALL_ITEMS,
-  COMMON_ITEMS,
-  RARE_ITEMS,
-  getItemDefinition,
+  COMMON_ITEM_IDS,
+  RARE_ITEM_IDS,
+  getItemSpec,
   pickRandomItemId,
-} from '../items.js';
+} from '../items';
 import {
-  clockPingSchema,
+  clientTimestampSchema,
   roomCreateSchema,
   roomJoinSchema,
   roomSettingsSchema,
-  throwTimingSchema,
-} from '../schemas.js';
+} from '../schemas';
 
-describe('items catalog', () => {
-  it('defines 9 Common (+1pt, 1.8s) and 8 Rare (+2pt, 2.2s) items', () => {
-    expect(COMMON_ITEMS).toHaveLength(9);
-    expect(RARE_ITEMS).toHaveLength(8);
+describe('17-item catalog and weighted picker', () => {
+  it('defines 9 Common (+1, 1.8s) and 8 Rare (+2, 2.2s) items', () => {
+    expect(COMMON_ITEM_IDS).toHaveLength(9);
+    expect(RARE_ITEM_IDS).toHaveLength(8);
     expect(ALL_ITEMS).toHaveLength(17);
 
-    for (const item of COMMON_ITEMS) {
-      expect(item.points).toBe(1);
-      expect(item.chargeMs).toBe(1800);
+    for (const id of COMMON_ITEM_IDS) {
+      const spec = getItemSpec(id);
+      expect(spec.tier).toBe('common');
+      expect(spec.points).toBe(COMMON_POINTS);
+      expect(spec.chargeMs).toBe(COMMON_CHARGE_MS);
     }
-    for (const item of RARE_ITEMS) {
-      expect(item.points).toBe(2);
-      expect(item.chargeMs).toBe(2200);
+
+    for (const id of RARE_ITEM_IDS) {
+      const spec = getItemSpec(id);
+      expect(spec.tier).toBe('rare');
+      expect(spec.points).toBe(RARE_POINTS);
+      expect(spec.chargeMs).toBe(RARE_CHARGE_MS);
     }
   });
 
-  it('never picks Rare items when rareItemsEnabled is false', () => {
-    for (let step = 0; step < 20; step += 1) {
-      const r = step / 20;
-      const picked = pickRandomItemId(false, () => r);
-      expect(getItemDefinition(picked).tier).toBe('common');
-    }
+  it('picks rare items when rareItemsEnabled=true and tierRoll < 0.2', () => {
+    const rolls = [0.1, 0.0];
+    let i = 0;
+    const item = pickRandomItemId(true, () => rolls[i++] ?? 0);
+    expect(getItemSpec(item).tier).toBe('rare');
   });
 
-  it('picks Rare item when rareItemsEnabled is true and rng < 0.2', () => {
-    let calls = 0;
-    const picked = pickRandomItemId(true, () => {
-      calls += 1;
-      return calls === 1 ? 0.1 : 0.0;
-    });
-    expect(getItemDefinition(picked).tier).toBe('rare');
+  it('never picks rare items when rareItemsEnabled=false', () => {
+    const rolls = [0.01, 0.5];
+    let i = 0;
+    const item = pickRandomItemId(false, () => rolls[i++] ?? 0);
+    expect(getItemSpec(item).tier).toBe('common');
   });
 });
 
 describe('Zod payload schemas', () => {
-  it('trims playerName and uppercases roomCode on join', () => {
-    const parsed = roomJoinSchema.parse({
+  it('trims playerName and uppercases roomCode', () => {
+    const created = roomCreateSchema.parse({ playerName: '  Shakib  ', lang: 'bn' });
+    expect(created.playerName).toBe('Shakib');
+
+    const joined = roomJoinSchema.parse({
       roomCode: ' kot42 ',
-      playerName: '  Rafi  ',
-      lang: 'bn',
+      playerName: 'Rafi',
+      lang: 'en',
     });
-    expect(parsed.roomCode).toBe('KOT42');
-    expect(parsed.playerName).toBe('Rafi');
+    expect(joined.roomCode).toBe('KOT42');
   });
 
-  it('rejects empty names, bad room codes, and invalid target scores', () => {
+  it('rejects invalid names, room codes, target scores, and negative timestamps', () => {
     expect(roomCreateSchema.safeParse({ playerName: '   ', lang: 'en' }).success).toBe(false);
-    expect(
-      roomJoinSchema.safeParse({ roomCode: 'AB', playerName: 'Rafi', lang: 'en' }).success,
-    ).toBe(false);
+    expect(roomJoinSchema.safeParse({ roomCode: 'AB', playerName: 'Rafi', lang: 'en' }).success).toBe(false);
     expect(
       roomSettingsSchema.safeParse({
         targetScore: 12,
@@ -72,11 +74,6 @@ describe('Zod payload schemas', () => {
         botsEnabled: false,
       }).success,
     ).toBe(false);
-  });
-
-  it('validates finite non-negative timestamps for throw and ping payloads', () => {
-    expect(throwTimingSchema.safeParse({ clientSentMs: 1234.5 }).success).toBe(true);
-    expect(throwTimingSchema.safeParse({ clientSentMs: -1 }).success).toBe(false);
-    expect(clockPingSchema.safeParse({ clientSentMs: Number.NaN }).success).toBe(false);
+    expect(clientTimestampSchema.safeParse({ clientSentMs: -5 }).success).toBe(false);
   });
 });

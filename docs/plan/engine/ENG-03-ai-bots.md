@@ -6,7 +6,7 @@
 - **Domain:** `engine`
 - **Depends:** `ENG-01`
 - **Requires Decisions:** `PD-01`
-- **Status:** `[~]`
+- **Status:** `[x]`
 
 ---
 
@@ -27,12 +27,12 @@ Implement believable, fun server-side AI classmate bots (`server/src/bots/`) so 
 
 ## 3. Subtasks
 
-- [ ] Define playful localized/universal student bot personas (e.g., `Rafi (Bot)`, `Nadia (Bot)`, `Tanvir (Bot)`) that auto-fill empty seats up to `4` total participants when `settings.botsEnabled === true` and shrink automatically as human players join.
-- [ ] Implement `botBrain.ts` evaluating per-bot decisions on engine ticks using human-like reaction delays (`220ms–480ms` scaled by room `difficulty`):
+- [x] Define playful localized/universal student bot personas (e.g., `Rafi (Bot)`, `Nadia (Bot)`, `Tanvir (Bot)`) that auto-fill empty seats up to `4` total participants when `settings.botsEnabled === true` and shrink automatically as human players join.
+- [x] Implement `botBrain.ts` evaluating per-bot decisions on engine ticks using human-like reaction delays (`220ms–480ms` scaled by room `difficulty`):
   - Initiate `chargeStart` after staggered pauses during `WRITING`.
   - React to `TELEGRAPH` by releasing (`chargeCancel`) most of the time—while occasionally (~15–25% greed factor when charge `> 80%`) gambling to finish the throw or biting on `FAKEOUT`s so bots can both score points **and** get hilariously caught holding their ears!
-- [ ] Export the `BotController` adapter consumed by `roomManager` without importing `socket.io` or `express`.
-- [ ] Write deterministic Vitest unit tests verifying bot auto-fill counts (`1..4` humans), reaction to `TELEGRAPH`, and occasional catchable greed behavior.
+- [x] Export the `BotController` adapter consumed by `roomManager` without importing `socket.io` or `express`.
+- [x] Write deterministic Vitest unit tests verifying bot auto-fill counts (`1..4` humans), reaction to `TELEGRAPH`, and occasional catchable greed behavior.
 
 ---
 

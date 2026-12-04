@@ -9,6 +9,7 @@ export interface ModalProps {
   closeLabel?: string;
   headerRight?: ReactNode;
   children: ReactNode;
+  footer?: ReactNode;
   maxWidthClass?: string;
   heightClass?: string;
 }
@@ -20,6 +21,7 @@ export function Modal({
   closeLabel = 'Close',
   headerRight,
   children,
+  footer,
   maxWidthClass = 'max-w-lg',
   heightClass = 'h-[min(580px,88vh)]',
 }: ModalProps) {
@@ -53,6 +55,11 @@ export function Modal({
           </div>
         </header>
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">{children}</div>
+        {footer ? (
+          <footer className="shrink-0 border-t-2 border-[#E4DEC9] bg-[#FFFDF7] px-4 py-3 sm:px-5">
+            {footer}
+          </footer>
+        ) : null}
       </div>
     </div>
   );

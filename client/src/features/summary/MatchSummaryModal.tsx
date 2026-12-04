@@ -45,6 +45,33 @@ export function MatchSummaryModal() {
         </Badge>
       }
       maxWidthClass="max-w-2xl"
+      footer={
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Button
+            size="md"
+            variant="danger"
+            onClick={leaveRoom}
+            icon={<LogOut size={18} />}
+          >
+            {translate(lang, 'matchEnd.leave')}
+          </Button>
+
+          {isHost ? (
+            <Button
+              size="md"
+              variant="primary"
+              onClick={emitPlayAgain}
+              icon={<RotateCcw size={18} />}
+            >
+              {translate(lang, 'matchEnd.playAgain')}
+            </Button>
+          ) : (
+            <span className="text-xs font-semibold text-[#525B56]">
+              {translate(lang, 'matchEnd.waitingHost')}
+            </span>
+          )}
+        </div>
+      }
     >
       <div className="space-y-5 text-sm text-[#1F2421]">
         <PodiumDisplay podium={summary.podium} pointsShort={ptsLabel} />
@@ -94,31 +121,6 @@ export function MatchSummaryModal() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <Button
-            size="md"
-            variant="danger"
-            onClick={leaveRoom}
-            icon={<LogOut size={18} />}
-          >
-            {translate(lang, 'matchEnd.leave')}
-          </Button>
-
-          {isHost ? (
-            <Button
-              size="md"
-              variant="primary"
-              onClick={emitPlayAgain}
-              icon={<RotateCcw size={18} />}
-            >
-              {translate(lang, 'matchEnd.playAgain')}
-            </Button>
-          ) : (
-            <span className="text-xs font-semibold text-[#525B56]">
-              {translate(lang, 'matchEnd.waitingHost')}
-            </span>
-          )}
-        </div>
       </div>
     </Modal>
   );

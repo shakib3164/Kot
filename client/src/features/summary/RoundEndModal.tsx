@@ -83,6 +83,23 @@ export function RoundEndModal() {
       }
       maxWidthClass="max-w-md"
       heightClass="h-auto max-h-[82vh]"
+      footer={
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#525B56]">
+            {translate(lang, 'roundEnd.nextIn', { sec: remainingSec })}
+          </span>
+          {isHost ? (
+            <Button
+              size="sm"
+              variant="success"
+              onClick={emitNextRound}
+              icon={<FastForward size={16} />}
+            >
+              {translate(lang, 'roundEnd.nextRoundNow')}
+            </Button>
+          ) : null}
+        </div>
+      }
     >
       <div className="flex flex-col justify-between gap-5 text-sm text-[#1F2421]">
         <div>
@@ -106,21 +123,6 @@ export function RoundEndModal() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4DEC9] pt-3">
-          <span className="text-xs font-semibold text-[#525B56]">
-            {translate(lang, 'roundEnd.nextIn', { sec: remainingSec })}
-          </span>
-          {isHost ? (
-            <Button
-              size="sm"
-              variant="success"
-              onClick={emitNextRound}
-              icon={<FastForward size={16} />}
-            >
-              {translate(lang, 'roundEnd.nextRoundNow')}
-            </Button>
-          ) : null}
-        </div>
       </div>
     </Modal>
   );

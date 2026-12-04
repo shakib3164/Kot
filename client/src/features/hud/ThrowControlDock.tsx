@@ -32,7 +32,7 @@ export function ThrowControlDock() {
           const elapsed = state.getEstimatedServerNowMs() - player.chargeStartedAtMs;
           pct = Math.min(100, Math.max(0, (elapsed / player.requiredChargeMs) * 100));
         }
-        bar.style.width = `${pct.toFixed(1)}%`;
+        bar.style.setProperty('--charge-pct', `${pct.toFixed(1)}%`);
         bar.style.backgroundColor =
           state.match?.teacher.state === 'WATCHING'
             ? '#D64545'
@@ -56,17 +56,17 @@ export function ThrowControlDock() {
     >
       <NextItemCard itemId={localPlayer.nextItemId} isCaught={isCaught} />
 
-      <div className="flex min-w-[200px] flex-1 flex-col gap-1.5 landscape:min-w-0 landscape:flex-none">
-        <div className="h-3.5 w-full overflow-hidden rounded-full border-2 border-[#8B5A2B] bg-[#E4DEC9]">
+      <div className="flex min-w-[200px] flex-1 flex-col gap-1.5 landscape:min-h-[60px] landscape:min-w-0 landscape:flex-1 landscape:items-center">
+        <div className="h-3.5 w-full overflow-hidden rounded-full border-2 border-[#8B5A2B] bg-[#E4DEC9] landscape:flex landscape:h-full landscape:w-6 landscape:flex-1 landscape:flex-col landscape:justify-end">
           <div
             ref={barRef}
-            className="h-full transition-none"
-            style={{ width: '0%', backgroundColor: '#2E8B57' }}
+            className="h-full w-[var(--charge-pct,0%)] transition-none landscape:h-[var(--charge-pct,0%)] landscape:w-full"
+            style={{ backgroundColor: '#2E8B57' }}
           />
         </div>
-        <div className="flex items-center justify-between text-[11px] font-semibold text-[#525B56]">
+        <div className="flex items-center justify-between text-[11px] font-semibold text-[#525B56] landscape:justify-center landscape:text-center">
           <span>{translate(lang, 'hud.releaseToCancel')}</span>
-          <span className="hidden sm:inline">Space</span>
+          <span className="hidden sm:inline landscape:hidden">Space</span>
         </div>
       </div>
 
@@ -78,7 +78,7 @@ export function ThrowControlDock() {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
         icon={isCaught ? <AlertTriangle size={22} /> : <Send size={22} strokeWidth={2.5} />}
-        className="h-[60px] w-full shrink-0 touch-none select-none sm:w-56 landscape:min-h-[72px] landscape:w-full landscape:flex-1 landscape:max-h-36"
+        className="h-[60px] w-full shrink-0 touch-none select-none sm:w-56 landscape:h-16 landscape:w-full"
         style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
       >
         {translate(lang, isCaught ? 'hud.caughtLocked' : 'hud.holdToThrow')}

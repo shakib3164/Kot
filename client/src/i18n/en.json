@@ -44,7 +44,7 @@
     "row3": "Row 3 (Back)",
     "row2": "Row 2 (Middle)",
     "row1": "Row 1 (Front)",
-    "seatedCount": "{count} / 8 Seated (Min 2 to start)",
+    "seatedCount": "{count} / 9 Seated (Min 2 to start)",
     "settingsTitle": "Classroom Rules",
     "targetScore": "Target Score",
     "difficulty": "Teacher Difficulty",
@@ -150,7 +150,7 @@
   "errors": {
     "INVALID_PAYLOAD": "Invalid input. Please check your entry.",
     "ROOM_NOT_FOUND": "Classroom not found. Check the room code.",
-    "ROOM_FULL": "This classroom is already full (8/8).",
+    "ROOM_FULL": "This classroom is already full (9/9).",
     "MATCH_ALREADY_STARTED": "Class is already in session!",
     "NOT_HOST": "Only the room Host can do that.",
     "NOT_ENOUGH_PLAYERS": "Need at least 2 players (or AI bots) to start.",

@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
-import type {
-  MatchSnapshot,
+import {
+  MAX_PLAYERS,
+  type MatchSnapshot,
   MatchSummaryPayload,
   PlayerCaughtPayload,
   RoomSettings,
@@ -142,7 +143,7 @@ export class RoomManager {
       }
     }
 
-    if (room.phase === 'WAITING' && room.players.length >= 8) {
+    if (room.phase === 'WAITING' && room.players.length >= MAX_PLAYERS) {
       const lastBot = [...room.players].reverse().find((p) => p.isBot);
       if (lastBot) removePlayerFromRoom(room, lastBot.id, nowMs);
     }

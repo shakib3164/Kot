@@ -1,4 +1,4 @@
-import type { BenchRow, PlayerPublicState } from '@kot/shared';
+import { MAX_PLAYERS, type BenchRow, type PlayerPublicState } from '@kot/shared';
 import { Bot, Crown, Users } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { PaperCard } from '../../components/ui/PaperCard';
@@ -24,7 +24,7 @@ export function BenchPreviewCard() {
       title={translate(lang, 'waiting.seatingTitle')}
       headerRight={
         <Badge tone="yellow" icon={<Users size={14} />}>
-          {`${players.length} / 8`}
+          {`${players.length} / ${MAX_PLAYERS}`}
         </Badge>
       }
     >

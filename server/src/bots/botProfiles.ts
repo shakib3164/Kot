@@ -66,6 +66,14 @@ export const BOT_PROFILES: readonly BotProfile[] = [
     idleWaitMinMs: 480,
     idleWaitMaxMs: 1550,
   },
+  {
+    key: 'bot_tahmid',
+    name: 'Tahmid (Bot)',
+    greedChance: 0.19,
+    baseReactionMs: 290,
+    idleWaitMinMs: 430,
+    idleWaitMaxMs: 1350,
+  },
 ] as const;
 
 export const DIFFICULTY_REACTION_SCALE: Readonly<Record<TeacherDifficulty, number>> = {

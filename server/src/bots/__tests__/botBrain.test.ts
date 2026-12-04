@@ -24,11 +24,11 @@ describe('AI student bots', () => {
     addPlayerToRoom(room, 'h2', 'Rafi', 'tok2', false, 250, rng);
     addPlayerToRoom(room, 'h3', 'Nadia', 'tok3', false, 300, rng);
     addPlayerToRoom(room, 'h4', 'Tanvir', 'tok4', false, 350, rng);
-    // Raising botCount to 7 with 4 humans present caps bots at 8 - 4 = 4
-    room.settings = { ...room.settings, botCount: 7 };
+    // Raising botCount to 8 with 4 humans present caps bots at 9 - 4 = 5
+    room.settings = { ...room.settings, botCount: 8 };
     syncBotsForRoom(room, 350, rng);
-    expect(room.players).toHaveLength(8);
-    expect(room.players.filter((p) => p.isBot)).toHaveLength(4);
+    expect(room.players).toHaveLength(9);
+    expect(room.players.filter((p) => p.isBot)).toHaveLength(5);
 
     // Set botCount to 0 -> 0 bots
     room.settings = { ...room.settings, botCount: 0 };

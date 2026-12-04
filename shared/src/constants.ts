@@ -1,10 +1,10 @@
 export const KOT_PROTOCOL_VERSION = 1 as const;
 
 export const MIN_PLAYERS = 2 as const;
-export const MAX_PLAYERS = 8 as const;
+export const MAX_PLAYERS = 9 as const;
 export const MAX_SEATS_PER_ROW = 3 as const;
 export const TOTAL_ROWS = 3 as const;
-export const MAX_BOT_COUNT = 7 as const;
+export const MAX_BOT_COUNT = 8 as const;
 
 export const COMMON_CHARGE_MS = 1800 as const;
 export const RARE_CHARGE_MS = 2200 as const;

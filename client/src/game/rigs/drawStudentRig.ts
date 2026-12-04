@@ -208,6 +208,7 @@ export function drawStudentDeskProps(
   y: number,
   scale: number,
   isLocal: boolean,
+  isPortrait = false,
 ): void {
   ctx.save();
   ctx.translate(x, y);
@@ -233,21 +234,23 @@ export function drawStudentDeskProps(
 
   // Nameplate + score pill below desk top
   const label = `${player.name} (${player.score})`;
-  ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+  const fontSize = isPortrait ? 24 : 19;
+  const pillH = isPortrait ? 38 : 30;
+  ctx.font = `bold ${fontSize}px "Plus Jakarta Sans", sans-serif`;
   const textW = ctx.measureText(label).width;
-  const pillW = Math.max(88, textW + 22);
+  const pillW = Math.max(isPortrait ? 124 : 104, textW + 28);
   ctx.fillStyle = player.poseState === 'CAUGHT' ? '#D64545' : isLocal ? '#F4D35E' : '#1E3A2F';
   ctx.strokeStyle = '#8B5A2B';
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.roundRect(-pillW / 2, 34, pillW, 26, 8);
+  ctx.roundRect(-pillW / 2, 34, pillW, pillH, 9);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = isLocal && player.poseState !== 'CAUGHT' ? '#1F2421' : '#FFFDF7';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(label, 0, 47);
+  ctx.fillText(label, 0, 34 + pillH / 2 + 1);
 
   ctx.restore();
 }

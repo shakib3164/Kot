@@ -7,10 +7,11 @@ export interface TeacherRenderInput {
   readonly animTimeMs: number;
   readonly hitUntilMs: number;
   readonly teacherPos?: { readonly x: number; readonly y: number };
+  readonly scale?: number;
 }
 
 export function drawTeacherRig(ctx: CanvasRenderingContext2D, input: TeacherRenderInput): void {
-  const { state, rageActive, animTimeMs, hitUntilMs, teacherPos = TEACHER_POS } = input;
+  const { state, rageActive, animTimeMs, hitUntilMs, teacherPos = TEACHER_POS, scale = 1 } = input;
   const isHit = animTimeMs < hitUntilMs;
   const staggerX = isHit ? Math.sin(animTimeMs * 0.09) * 10 : 0;
   const staggerY = isHit ? -4 : 0;
@@ -19,6 +20,9 @@ export function drawTeacherRig(ctx: CanvasRenderingContext2D, input: TeacherRend
 
   ctx.save();
   ctx.translate(teacherPos.x + staggerX, teacherPos.y + staggerY);
+  if (scale !== 1) {
+    ctx.scale(scale, scale);
+  }
 
   // Subtle floor shadow
   ctx.fillStyle = 'rgba(31, 36, 33, 0.16)';

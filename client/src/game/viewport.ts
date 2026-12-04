@@ -37,9 +37,9 @@ export interface StageLayout {
 }
 
 export const ROW_GEOMETRY: Readonly<Record<BenchRow, RowGeometry>> = {
-  1: { row: 1, deskY: 585, scale: 0.86, benchLeftX: 460, benchWidth: 1000 },
-  2: { row: 2, deskY: 758, scale: 0.94, benchLeftX: 360, benchWidth: 1200 },
-  3: { row: 3, deskY: 945, scale: 1.02, benchLeftX: 260, benchWidth: 1400 },
+  1: { row: 1, deskY: 585, scale: 0.98, benchLeftX: 460, benchWidth: 1000 },
+  2: { row: 2, deskY: 758, scale: 1.08, benchLeftX: 360, benchWidth: 1200 },
+  3: { row: 3, deskY: 945, scale: 1.18, benchLeftX: 260, benchWidth: 1400 },
 };
 
 export const DEFAULT_STAGE_LAYOUT: StageLayout = {
@@ -65,9 +65,9 @@ export function getStageLayout(isPortrait: boolean, stageHeight = STAGE_HEIGHT):
     teacherPos: { x: 540, y: Math.round(wallHeight - 62) },
     boardRect: { x: 160, y: 54, w: 760, h: Math.max(200, wallHeight - 170) },
     rows: {
-      1: { row: 1, deskY: Math.round(h * 0.52), scale: 0.72, benchLeftX: 140, benchWidth: 800 },
-      2: { row: 2, deskY: Math.round(h * 0.69), scale: 0.78, benchLeftX: 100, benchWidth: 880 },
-      3: { row: 3, deskY: Math.round(h * 0.86), scale: 0.84, benchLeftX: 60, benchWidth: 960 },
+      1: { row: 1, deskY: Math.round(h * 0.52), scale: 1.15, benchLeftX: 110, benchWidth: 860 },
+      2: { row: 2, deskY: Math.round(h * 0.69), scale: 1.25, benchLeftX: 80, benchWidth: 920 },
+      3: { row: 3, deskY: Math.round(h * 0.86), scale: 1.35, benchLeftX: 50, benchWidth: 980 },
     },
   };
 }

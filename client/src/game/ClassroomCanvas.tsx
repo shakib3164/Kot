@@ -96,6 +96,7 @@ export function ClassroomCanvas({ onRenderOverlay }: ClassroomCanvasProps) {
         animTimeMs,
         hitUntilMs,
         teacherPos: layout.teacherPos,
+        scale: layout.isPortrait ? 1.18 : 1,
       });
 
       for (const row of ROWS) {
@@ -116,7 +117,15 @@ export function ClassroomCanvas({ onRenderOverlay }: ClassroomCanvasProps) {
         drawBenchFront(ctx, row, layout);
         for (const p of rowPlayers) {
           const pos = projectSeatToStage(row, p.xNorm, layout);
-          drawStudentDeskProps(ctx, p, pos.x, pos.y, pos.scale, p.id === state.playerId);
+          drawStudentDeskProps(
+            ctx,
+            p,
+            pos.x,
+            pos.y,
+            pos.scale,
+            p.id === state.playerId,
+            layout.isPortrait,
+          );
         }
       }
 

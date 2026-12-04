@@ -49,11 +49,11 @@ describe('1080p viewport & seat projection', () => {
     }));
 
     expect(projected[0]?.row).toBe(3);
-    expect(projected[0]?.scale).toBe(1.02);
+    expect(projected[0]?.scale).toBe(1.18);
     expect(projected[3]?.row).toBe(2);
-    expect(projected[3]?.scale).toBe(0.94);
+    expect(projected[3]?.scale).toBe(1.08);
     expect(projected[6]?.row).toBe(1);
-    expect(projected[6]?.scale).toBe(0.86);
+    expect(projected[6]?.scale).toBe(0.98);
     expect(projected[0]!.y).toBeGreaterThan(projected[3]!.y);
     expect(projected[3]!.y).toBeGreaterThan(projected[6]!.y);
   });

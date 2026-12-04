@@ -1,73 +1,82 @@
 import { STAGE_HEIGHT, STAGE_WIDTH } from '../viewport';
 
 export function drawClassroomBg(ctx: CanvasRenderingContext2D, rageActive: boolean): void {
-  // Warm cream plaster wall
-  ctx.fillStyle = rageActive ? '#F4E4DC' : '#F5F0E1';
+  // Warm plaster classroom wall (#F5F0E1)
+  ctx.fillStyle = '#F5F0E1';
   ctx.fillRect(0, 0, STAGE_WIDTH, STAGE_HEIGHT);
 
-  // Subtle classroom floor perspective strip
-  ctx.fillStyle = '#E6D9BE';
-  ctx.fillRect(0, 290, STAGE_WIDTH, STAGE_HEIGHT - 290);
+  // Subtle floor perspective zone
+  ctx.fillStyle = '#E6DEC6';
+  ctx.fillRect(0, 440, STAGE_WIDTH, STAGE_HEIGHT - 440);
 
-  // Wooden wainscoting trim along front wall
-  ctx.fillStyle = '#D5C39F';
-  ctx.fillRect(0, 250, STAGE_WIDTH, 42);
+  // Lower wooden wainscoting trim
+  ctx.fillStyle = '#D5C7A3';
+  ctx.fillRect(0, 422, STAGE_WIDTH, 18);
   ctx.fillStyle = '#8B5A2B';
-  ctx.fillRect(0, 248, STAGE_WIDTH, 5);
-  ctx.fillRect(0, 290, STAGE_WIDTH, 4);
+  ctx.fillRect(0, 418, STAGE_WIDTH, 6);
 
-  // Left classroom window with warm sunbeam
-  ctx.fillStyle = '#DCEEF2';
-  ctx.strokeStyle = '#8B5A2B';
-  ctx.lineWidth = 6;
-  ctx.fillRect(42, 42, 130, 175);
-  ctx.strokeRect(42, 42, 130, 175);
-  ctx.beginPath();
-  ctx.moveTo(107, 42);
-  ctx.lineTo(107, 217);
-  ctx.moveTo(42, 128);
-  ctx.lineTo(172, 128);
-  ctx.stroke();
+  // Left & right sunlit classroom windows
+  drawWindow(ctx, 70, 82, 220, 270);
+  drawWindow(ctx, STAGE_WIDTH - 290, 82, 220, 270);
 
-  // Soft diagonal sunbeam
+  // Soft sunbeam diagonal wash
   ctx.save();
-  ctx.fillStyle = 'rgba(244, 211, 94, 0.10)';
+  ctx.fillStyle = rageActive ? 'rgba(214, 69, 69, 0.08)' : 'rgba(244, 211, 94, 0.11)';
   ctx.beginPath();
-  ctx.moveTo(42, 217);
-  ctx.lineTo(172, 217);
-  ctx.lineTo(420, STAGE_HEIGHT);
-  ctx.lineTo(110, STAGE_HEIGHT);
+  ctx.moveTo(70, 352);
+  ctx.lineTo(290, 352);
+  ctx.lineTo(660, STAGE_HEIGHT);
+  ctx.lineTo(180, STAGE_HEIGHT);
   ctx.closePath();
   ctx.fill();
   ctx.restore();
 
-  // Right wall noticeboard & wall clock
-  ctx.fillStyle = '#C99B66';
-  ctx.strokeStyle = '#8B5A2B';
-  ctx.lineWidth = 5;
-  ctx.fillRect(1085, 65, 155, 135);
-  ctx.strokeRect(1085, 65, 155, 135);
+  // Classroom wall clock above right side of chalkboard
+  drawWallClock(ctx, 1510, 128, 44);
+}
 
-  // Pinned paper notes
-  ctx.fillStyle = '#FFFDF7';
-  ctx.fillRect(1102, 82, 52, 64);
-  ctx.fillStyle = '#F4D35E';
-  ctx.fillRect(1168, 92, 54, 48);
+function drawWindow(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+): void {
+  ctx.fillStyle = '#8B5A2B';
+  ctx.fillRect(x - 10, y - 10, w + 20, h + 20);
+  ctx.fillStyle = '#D8EEF5';
+  ctx.fillRect(x, y, w, h);
 
-  // Wall clock above chalkboard right
+  // Window panes
+  ctx.strokeStyle = '#FFFDF7';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(x, y, w, h);
   ctx.beginPath();
-  ctx.arc(1020, 72, 26, 0, Math.PI * 2);
+  ctx.moveTo(x + w / 2, y);
+  ctx.lineTo(x + w / 2, y + h);
+  ctx.moveTo(x, y + h * 0.45);
+  ctx.lineTo(x + w, y + h * 0.45);
+  ctx.stroke();
+}
+
+function drawWallClock(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number): void {
+  ctx.save();
   ctx.fillStyle = '#FFFDF7';
+  ctx.strokeStyle = '#8B5A2B';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.fill();
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = '#8B5A2B';
   ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(1020, 72);
-  ctx.lineTo(1020, 56);
-  ctx.moveTo(1020, 72);
-  ctx.lineTo(1033, 76);
+
   ctx.strokeStyle = '#1F2421';
-  ctx.lineWidth = 2.5;
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx, cy - r * 0.52);
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + r * 0.42, cy + r * 0.18);
   ctx.stroke();
+  ctx.restore();
 }

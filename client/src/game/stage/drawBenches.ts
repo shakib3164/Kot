@@ -1,69 +1,55 @@
 import type { BenchRow } from '@kot/shared';
 import { ROW_GEOMETRY } from '../viewport';
 
-export function drawTeacherDesk(ctx: CanvasRenderingContext2D): void {
-  const dx = 480;
-  const dy = 248;
-  const dw = 320;
-  const dh = 44;
+export function drawBenchBack(ctx: CanvasRenderingContext2D, row: BenchRow): void {
+  const { deskY, scale, benchLeftX, benchWidth } = ROW_GEOMETRY[row];
+  const backH = Math.round(30 * scale);
+  const backY = deskY + Math.round(18 * scale);
 
-  ctx.fillStyle = '#8B5A2B';
-  ctx.beginPath();
-  ctx.roundRect(dx, dy, dw, dh, 6);
-  ctx.fill();
-
-  ctx.fillStyle = '#A46B39';
-  ctx.fillRect(dx + 6, dy + 4, dw - 12, 12);
-
-  // Stack of textbooks on teacher desk
-  ctx.fillStyle = '#2E8B57';
-  ctx.fillRect(dx + 22, dy - 10, 44, 10);
-  ctx.fillStyle = '#D64545';
-  ctx.fillRect(dx + 26, dy - 18, 38, 8);
-}
-
-export function drawBenchRowBack(ctx: CanvasRenderingContext2D, row: BenchRow): void {
-  const geom = ROW_GEOMETRY[row];
-  const benchY = geom.seatY + 10 * geom.scale;
-  const benchH = 14 * geom.scale;
-
+  ctx.save();
   ctx.fillStyle = '#7C4D25';
   ctx.beginPath();
-  ctx.roundRect(geom.deskLeftX - 18, benchY, geom.deskWidth + 36, benchH, 4);
+  ctx.roundRect(benchLeftX - 24, backY, benchWidth + 48, backH, 6);
   ctx.fill();
+  ctx.restore();
 }
 
-export function drawBenchRowFront(ctx: CanvasRenderingContext2D, row: BenchRow): void {
-  const geom = ROW_GEOMETRY[row];
-  const topY = geom.seatY + 14 * geom.scale;
-  const deskH = 34 * geom.scale;
-  const left = geom.deskLeftX - 24;
-  const width = geom.deskWidth + 48;
+export function drawBenchFront(ctx: CanvasRenderingContext2D, row: BenchRow): void {
+  const { deskY, scale, benchLeftX, benchWidth } = ROW_GEOMETRY[row];
+  const topH = Math.round(28 * scale);
+  const frontH = Math.round(74 * scale);
+  const x = benchLeftX - 28;
+  const w = benchWidth + 56;
 
-  // Desk legs
-  ctx.fillStyle = '#5E3818';
-  ctx.fillRect(left + 20, topY + deskH, 14, 22 * geom.scale);
-  ctx.fillRect(left + width - 34, topY + deskH, 14, 22 * geom.scale);
-
-  // Desk front panel
-  ctx.fillStyle = '#7C4D25';
-  ctx.beginPath();
-  ctx.roundRect(left, topY, width, deskH, 5);
-  ctx.fill();
-
-  // Varnished desk top bevel
+  ctx.save();
+  // Desk front apron (#A46B39)
   ctx.fillStyle = '#A46B39';
   ctx.beginPath();
-  ctx.roundRect(left - 4, topY - 4, width + 8, 12 * geom.scale, 4);
+  ctx.roundRect(x, deskY + topH - 4, w, frontH, [0, 0, 10, 10]);
   ctx.fill();
 
-  // Subtle vertical segment dividers for 3-seat desk visual clarity
-  ctx.strokeStyle = 'rgba(94, 56, 24, 0.35)';
-  ctx.lineWidth = 2;
+  // Desk dark wood bottom trim (#7C4D25)
+  ctx.fillStyle = '#7C4D25';
+  ctx.fillRect(x, deskY + topH + frontH - 12, w, 10);
+
+  // Desk top surface with highlight bevel
+  ctx.fillStyle = '#BA7D48';
+  ctx.strokeStyle = '#7C4D25';
+  ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(geom.deskLeftX + geom.deskWidth / 3, topY + 2);
-  ctx.lineTo(geom.deskLeftX + geom.deskWidth / 3, topY + deskH - 2);
-  ctx.moveTo(geom.deskLeftX + (geom.deskWidth * 2) / 3, topY + 2);
-  ctx.lineTo(geom.deskLeftX + (geom.deskWidth * 2) / 3, topY + deskH - 2);
+  ctx.roundRect(x - 8, deskY, w + 16, topH, 8);
+  ctx.fill();
   ctx.stroke();
+
+  // Subtle vertical dividers between 3 desk sections
+  ctx.strokeStyle = 'rgba(124, 77, 37, 0.35)';
+  ctx.lineWidth = 2;
+  for (const frac of [1 / 3, 2 / 3]) {
+    const divX = benchLeftX + benchWidth * frac;
+    ctx.beginPath();
+    ctx.moveTo(divX, deskY + topH);
+    ctx.lineTo(divX, deskY + topH + frontH - 12);
+    ctx.stroke();
+  }
+  ctx.restore();
 }

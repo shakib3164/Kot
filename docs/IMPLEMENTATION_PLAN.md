@@ -37,7 +37,7 @@ This file is the live execution tracker for **Kot!**. `scripts/check-docs.mjs` v
 | `ENG-02` | 4 | `engine` | [`ENG-02-socket-server.md`](./plan/engine/ENG-02-socket-server.md) | `ENG-01` | `PD-02`, `PD-03`, `PD-04`, `PD-06` | `[x]` |
 | `ENG-03` | 4 | `engine` | [`ENG-03-ai-bots.md`](./plan/engine/ENG-03-ai-bots.md) | `ENG-01` | `PD-01` | `[x]` |
 | `GFX-02` | 4 | `gameplay-2d` | [`GFX-02-throws-and-fx.md`](./plan/gameplay-2d/GFX-02-throws-and-fx.md) | `FND-02`, `GFX-01` | — | `[x]` |
-| `AUD-01` | 4 | `gameplay-2d` | [`AUD-01-classroom-audio.md`](./plan/gameplay-2d/AUD-01-classroom-audio.md) | `FND-02`, `FND-03` | `PD-05` | `[ ]` |
+| `AUD-01` | 4 | `gameplay-2d` | [`AUD-01-classroom-audio.md`](./plan/gameplay-2d/AUD-01-classroom-audio.md) | `FND-02`, `FND-03` | `PD-05` | `[~]` |
 | `UI-01` | 5 | `ui` | [`UI-01-lobby-and-tutorial.md`](./plan/ui/UI-01-lobby-and-tutorial.md) | `FND-02`, `FND-03`, `ENG-02`, `ENG-03`, `AUD-01` | `PD-01`, `PD-03`, `PD-05` | `[ ]` |
 | `UI-02` | 5 | `ui` | [`UI-02-hud-and-responsive.md`](./plan/ui/UI-02-hud-and-responsive.md) | `FND-02`, `FND-03`, `ENG-02`, `GFX-02`, `AUD-01` | `PD-04`, `PD-05` | `[ ]` |
 | `UI-03` | 6 | `ui` | [`UI-03-round-and-match-end.md`](./plan/ui/UI-03-round-and-match-end.md) | `UI-01`, `UI-02` | `PD-02` | `[ ]` |

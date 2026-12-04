@@ -1,0 +1,43 @@
+{
+  "name": "kot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n shared,server,client -c cyan,green,yellow \"npm run dev -w @kot/shared\" \"npm run dev -w @kot/server\" \"npm run dev -w @kot/client\"",
+    "build": "npm run build -w @kot/shared && npm run build -w @kot/client && npm run build -w @kot/server",
+    "start": "NODE_ENV=production node server/dist/index.js",
+    "typecheck": "npm run build -w @kot/shared && npm run typecheck -w @kot/client && npm run typecheck -w @kot/server",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "check:docs": "node scripts/check-docs.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run check:docs",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.24.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.14.1",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.24.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "jsdom": "^26.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.30.1",
+    "vite": "^6.3.2",
+    "vitest": "^3.1.2"
+  }
+}

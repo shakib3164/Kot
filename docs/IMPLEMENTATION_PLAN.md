@@ -30,7 +30,7 @@ This file is the live execution tracker for **Kot!**. `scripts/check-docs.mjs` v
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
 | `DOC-00` | 0 | `foundation` | [`DOC-00-documentation.md`](./plan/foundation/DOC-00-documentation.md) | — | — | `[x]` |
 | `FND-01` | 1 | `foundation` | [`FND-01-scaffold-and-tooling.md`](./plan/foundation/FND-01-scaffold-and-tooling.md) | `DOC-00` | `PD-06` | `[x]` |
-| `FND-02` | 2 | `foundation` | [`FND-02-shared-protocol.md`](./plan/foundation/FND-02-shared-protocol.md) | `FND-01` | `PD-01`, `PD-02`, `PD-03`, `PD-04` | `[ ]` |
+| `FND-02` | 2 | `foundation` | [`FND-02-shared-protocol.md`](./plan/foundation/FND-02-shared-protocol.md) | `FND-01` | `PD-01`, `PD-02`, `PD-03`, `PD-04` | `[~]` |
 | `FND-03` | 2 | `foundation` | [`FND-03-theme-i18n-and-ui.md`](./plan/foundation/FND-03-theme-i18n-and-ui.md) | `FND-01`, `FND-02` | `PD-01`, `PD-05` | `[ ]` |
 | `ENG-01` | 3 | `engine` | [`ENG-01-classroom-engine.md`](./plan/engine/ENG-01-classroom-engine.md) | `FND-02` | `PD-01`, `PD-02`, `PD-03`, `PD-04` | `[ ]` |
 | `GFX-01` | 3 | `gameplay-2d` | [`GFX-01-classroom-and-rigs.md`](./plan/gameplay-2d/GFX-01-classroom-and-rigs.md) | `FND-02`, `FND-03` | — | `[ ]` |

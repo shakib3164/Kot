@@ -6,7 +6,7 @@
 - **Domain:** `foundation`
 - **Depends:** `FND-01`
 - **Requires Decisions:** `PD-01`, `PD-02`, `PD-03`, `PD-04`
-- **Status:** `[ ]`
+- **Status:** `[~]`
 
 ---
 

@@ -6,15 +6,15 @@ This document governs `client/src/game/` (HTML5 Canvas 2D stage, human-like char
 
 ## 1. Virtual Coordinate System & Responsive Viewport
 
-- **Logical Stage Canvas:** `1280 × 720` (`16:9` aspect ratio) logical classroom coordinate space.
+- **Logical Stage Canvas:** `1920 × 1080` (`16:9` 1080p aspect ratio) logical classroom coordinate space.
 - **DPR-Aware Scaling:** Physical canvas backing store uses `dpr = Math.min(window.devicePixelRatio || 1, 2)` and scales cleanly (`ctx.setTransform(dpr * scale, 0, 0, dpr * scale, offsetX, offsetY)`) with warm classroom wall letterbox fill (`#F5F0E1`) so **nothing ever clips or stretches** across ultra-wide monitors, tablets, or narrow mobile landscape screens.
 - **Depth Painter's Order (Back-to-Front):**
   1. Classroom back wall (`#F5F0E1`), wainscoting trim, windows/sunbeam accent, wall clock/noticeboard details.
   2. Wooden-framed slate-green chalkboard (`#1E3A2F` / `#244738`, frame `#8B5A2B`) with dynamic chalk equations/diagrams and persistent chalk-dust/yolk/water splat decals (fading gently over `6s`).
-  3. **Teacher Rig** + teacher desk prop at front stage (`y ≈ 235`).
-  4. **Row 1 (Front Bench)** (`y ≈ 390`, scale `0.86`) -> seated student rigs -> desk front panel (`#A46B39`) + `nextItemId` prop + floating nameplate/score pill.
-  5. **Row 2 (Middle Bench)** (`y ≈ 505`, scale `0.94`) -> seated student rigs -> desk front panel + `nextItemId` prop + nameplate/score pill.
-  6. **Row 3 (Back Bench — Backbenchers)** (`y ≈ 630`, scale `1.02`) -> seated student rigs -> desk front panel + `nextItemId` prop + nameplate/score pill.
+  3. **Teacher Rig** + teacher desk prop at front stage (`y ≈ 352`).
+  4. **Row 1 (Front Bench)** (`y ≈ 585`, scale `0.86`) -> seated student rigs -> desk front panel (`#A46B39`) + `nextItemId` prop + floating nameplate/score pill.
+  5. **Row 2 (Middle Bench)** (`y ≈ 758`, scale `0.94`) -> seated student rigs -> desk front panel + `nextItemId` prop + nameplate/score pill.
+  6. **Row 3 (Back Bench — Backbenchers)** (`y ≈ 945`, scale `1.02`) -> seated student rigs -> desk front panel + `nextItemId` prop + nameplate/score pill.
   7. **Active 2D Projectile Arcs**, motion trails, comic impact stars, splash/dust particles, and localized **Teacher Speech Bubbles**.
 
 *(Notice the bench layering sandwich: drawing legs/lower torso -> bench back -> upper torso/arms/head + desk top ensures students look genuinely seated behind wooden school desks, while standing up on `CAUGHT` elevates their torso clearly above the desk line!)*

@@ -6,7 +6,7 @@
 - **Domain:** `foundation`
 - **Depends:** `FND-01`, `FND-02`
 - **Requires Decisions:** `PD-01`, `PD-05`
-- **Status:** `[ ]`
+- **Status:** `[x]`
 
 ---
 
@@ -37,12 +37,12 @@ Build the client design foundation: classroom color/typography tokens, reusable 
 
 ## 3. Subtasks
 
-- [ ] Author `client/src/styles/theme.css` defining all classroom palette tokens (`#1E3A2F` chalkboard, `#F5F0E1` wall, `#A46B39` wood, `#FFFDF7` notebook paper, `#F4D35E` chalk yellow, `#D64545` red, `#2E8B57` green) and Bangla-friendly line heights.
-- [ ] Build `Button.tsx` with unified rounded-rectangle geometry, 3D bottom-bevel press physics (`active:translate-y-[3px]`), `lucide-react` icon slots, and zero emojis; build `PaperCard`, `Modal`, `Badge`, `LanguageToggle`, and `MuteToggle`.
-- [ ] Author complete, key-parity-checked `en.json` and `bn.json` covering Lobby, Waiting Room, 4-card Tutorial story, How to Play, HUD, all 17 item names, teacher fake-out/scold bubbles, Round End, Match Awards, and error codes.
-- [ ] Create `uiStore.ts` (`lang`, `audioMuted`, `tutorialSeen`, `helpOpen` synced with `localStorage`) and `gameStore.ts` (room/match state, `clockOffsetMs`, local input state readable via `.getState()` at 60fps).
-- [ ] Implement `client/src/services/socket/socketClient.ts` as the **sole** `socket.io-client` boundary wiring `ServerToClientEvents` updates and `clock:ping` median offset calculation into `gameStore`.
-- [ ] Add Vitest tests verifying `en.json` === `bn.json` key parity, `Button` tactile states, and `uiStore` persistence.
+- [x] Author `client/src/styles/theme.css` defining all classroom palette tokens (`#1E3A2F` chalkboard, `#F5F0E1` wall, `#A46B39` wood, `#FFFDF7` notebook paper, `#F4D35E` chalk yellow, `#D64545` red, `#2E8B57` green) and Bangla-friendly line heights.
+- [x] Build `Button.tsx` with unified rounded-rectangle geometry, 3D bottom-bevel press physics (`active:translate-y-[3px]`), `lucide-react` icon slots, and zero emojis; build `PaperCard`, `Modal`, `Badge`, `LanguageToggle`, and `MuteToggle`.
+- [x] Author complete, key-parity-checked `en.json` and `bn.json` covering Lobby, Waiting Room, 4-card Tutorial story, How to Play, HUD, all 17 item names, teacher fake-out/scold bubbles, Round End, Match Awards, and error codes.
+- [x] Create `uiStore.ts` (`lang`, `audioMuted`, `tutorialSeen`, `helpOpen` synced with `localStorage`) and `gameStore.ts` (room/match state, `clockOffsetMs`, local input state readable via `.getState()` at 60fps).
+- [x] Implement `client/src/services/socket/socketClient.ts` as the **sole** `socket.io-client` boundary wiring `ServerToClientEvents` updates and `clock:ping` median offset calculation into `gameStore`.
+- [x] Add Vitest tests verifying `en.json` === `bn.json` key parity, `Button` tactile states, and `uiStore` persistence.
 
 ---
 

@@ -83,7 +83,7 @@ export interface ThrowImpactPayload {
 
 export interface PlayerCaughtPayload {
   readonly caughtPlayerIds: readonly string[];
-  readonly penaltyPoints: 2;
+  readonly penaltyPoints: 1;
   readonly updatedScores: Readonly<Record<string, number>>;
   readonly scoldBubbleKey: string;
   readonly serverNowMs: number;

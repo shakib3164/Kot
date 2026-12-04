@@ -90,4 +90,4 @@ Record any approved deviation from chunk `Files owned`, Contract Lock, or archit
 
 | Date | Chunk ID | Category | Description & Justification | Approved By |
 | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | *No deviations logged.* | — |
+| 2026-12-04 | `ENG-01` | Contract Amendment | Updated catch penalty from `-2` to `-1` (`CATCH_PENALTY_POINTS = 1`, `penaltyPoints: 1`) in `@kot/shared`, `i18n`, `AGENTS.md`, and `docs/GAME_RULES.md`. | User |

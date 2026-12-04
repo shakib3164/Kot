@@ -14,7 +14,7 @@ export const RARE_DROP_WEIGHT = 0.2 as const;
 
 export const FOLLOW_THROUGH_MS = 300 as const;
 export const WATCHING_GRACE_MS = 150 as const;
-export const CATCH_PENALTY_POINTS = 2 as const;
+export const CATCH_PENALTY_POINTS = 1 as const;
 export const RAGE_THRESHOLD_RATIO = 0.7 as const;
 
 export const ROUND_END_AUTO_MS = 5000 as const;

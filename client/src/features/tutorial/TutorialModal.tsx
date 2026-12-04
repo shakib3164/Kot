@@ -84,61 +84,68 @@ export function TutorialModal() {
         </div>
       }
     >
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#8B5A2B] bg-[#1E3A2F]">
-            {current.icon}
+      <div className="flex h-full flex-col justify-between gap-4">
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#8B5A2B] bg-[#1E3A2F]">
+              {current.icon}
+            </div>
+            <Badge tone="chalk">
+              {translate(lang, 'tutorial.stepOf', { current: step + 1, total: CARDS.length })}
+            </Badge>
           </div>
-          <Badge tone="chalk">
-            {translate(lang, 'tutorial.stepOf', { current: step + 1, total: CARDS.length })}
-          </Badge>
+
+          <p className="h-44 overflow-y-auto rounded-xl border border-[#E4DEC9] bg-white/80 p-4 text-base leading-relaxed text-[#1F2421]">
+            {translate(lang, current.bodyKey)}
+          </p>
         </div>
 
-        <p className="rounded-xl border border-[#E4DEC9] bg-white/80 p-4 text-base leading-relaxed text-[#1F2421]">
-          {translate(lang, current.bodyKey)}
-        </p>
+        <div className="space-y-3">
+          <div className="flex justify-center gap-2">
+            {CARDS.map((card, idx) => (
+              <span
+                key={card.titleKey}
+                className={`h-2.5 w-2.5 rounded-full border border-[#8B5A2B] ${
+                  idx === step ? 'bg-[#F4D35E]' : 'bg-[#E4DEC9]'
+                }`}
+              />
+            ))}
+          </div>
 
-        <div className="flex justify-center gap-2">
-          {CARDS.map((card, idx) => (
-            <span
-              key={card.titleKey}
-              className={`h-2.5 w-2.5 rounded-full border border-[#8B5A2B] ${
-                idx === step ? 'bg-[#F4D35E]' : 'bg-[#E4DEC9]'
-              }`}
-            />
-          ))}
-        </div>
-
-        <div className="flex items-center justify-between gap-2 pt-1">
-          <Button
-            size="md"
-            variant="secondary"
-            disabled={isFirst}
-            onClick={() => setStep((s) => Math.max(0, s - 1))}
-            icon={<ChevronLeft size={18} />}
-          >
-            {translate(lang, 'common.back')}
-          </Button>
-
-          {isLast ? (
+          <div className="flex items-center justify-between gap-2">
             <Button
               size="md"
-              variant="primary"
-              onClick={handleClose}
-              icon={<CheckCircle2 size={18} />}
+              variant="secondary"
+              disabled={isFirst}
+              onClick={() => setStep((s) => Math.max(0, s - 1))}
+              icon={<ChevronLeft size={18} />}
+              className="w-32"
             >
-              {translate(lang, 'tutorial.finish')}
+              {translate(lang, 'common.back')}
             </Button>
-          ) : (
-            <Button
-              size="md"
-              variant="primary"
-              onClick={() => setStep((s) => Math.min(CARDS.length - 1, s + 1))}
-              icon={<ChevronRight size={18} />}
-            >
-              {translate(lang, 'common.next')}
-            </Button>
-          )}
+
+            {isLast ? (
+              <Button
+                size="md"
+                variant="primary"
+                onClick={handleClose}
+                icon={<CheckCircle2 size={18} />}
+                className="w-52"
+              >
+                {translate(lang, 'tutorial.finish')}
+              </Button>
+            ) : (
+              <Button
+                size="md"
+                variant="primary"
+                onClick={() => setStep((s) => Math.min(CARDS.length - 1, s + 1))}
+                icon={<ChevronRight size={18} />}
+                className="w-32"
+              >
+                {translate(lang, 'common.next')}
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     </Modal>

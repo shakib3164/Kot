@@ -10,7 +10,7 @@ import type {
   RoomSnapshot,
   RoundSummaryPayload,
   TeacherState,
-} from './types';
+} from './types.js';
 
 export type EmptyPayload = Record<string, never>;
 

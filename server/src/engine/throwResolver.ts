@@ -15,8 +15,8 @@ import {
   type ThrowImpactPayload,
   type ThrowLaunchedPayload,
 } from '@kot/shared';
-import type { RngFn } from './rng';
-import type { InternalTeacherState } from './teacherMachine';
+import type { RngFn } from './rng.js';
+import type { InternalTeacherState } from './teacherMachine.js';
 
 export interface InternalPlayer extends PlayerPublicState {
   sessionToken: string;

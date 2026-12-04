@@ -14,8 +14,8 @@ import {
   type RoundThrowRecord,
   type StandingEntry,
 } from '@kot/shared';
-import type { InternalTeacherState } from './teacherMachine';
-import type { MutableInternalPlayer } from './throwResolver';
+import type { InternalTeacherState } from './teacherMachine.js';
+import type { MutableInternalPlayer } from './throwResolver.js';
 
 export interface SummaryRoomInput {
   roomCode: string;

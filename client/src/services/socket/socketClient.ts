@@ -73,7 +73,7 @@ export function getSocket(): KotSocket {
   store.setConnectionState(false, true);
 
   const socket: KotSocket = io({
-    transports: ['websocket', 'polling'],
+    transports: ['polling', 'websocket'],
     autoConnect: true,
   });
 

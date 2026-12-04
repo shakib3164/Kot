@@ -12,11 +12,9 @@ export function drawTeacherSpeechBubble(
   const text = translate(lang, bubbleKey);
 
   ctx.save();
-  ctx.font = 'bold 22px "Plus Jakarta Sans", "Hind Siliguri", sans-serif';
-  const metrics = ctx.measureText(text);
-  const padX = 20;
-  const boxW = Math.max(180, metrics.width + padX * 2);
-  const boxH = 54;
+  ctx.font = 'bold 21px "Plus Jakarta Sans", "Hind Siliguri", sans-serif';
+  const boxW = 360;
+  const boxH = 56;
   const bx = TEACHER_POS.x + 62;
   const by = TEACHER_POS.y - 148;
 

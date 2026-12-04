@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { TargetScore } from './types';
+import type { TargetScore } from './types.js';
 
 export const languageSchema = z.enum(['en', 'bn']);
 

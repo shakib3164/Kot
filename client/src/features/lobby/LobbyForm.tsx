@@ -64,8 +64,8 @@ export function LobbyForm() {
   const disabled = !connected || submitting;
 
   return (
-    <PaperCard className="w-full max-w-md">
-      <div className="space-y-4">
+    <PaperCard className="w-full max-w-md max-lg:landscape:p-3">
+      <div className="space-y-4 max-lg:landscape:space-y-2">
         {!connected ? (
           <div className="flex items-center justify-center">
             <Badge tone="yellow" icon={<Loader2 size={14} className="animate-spin" />}>
@@ -85,7 +85,7 @@ export function LobbyForm() {
         ) : null}
 
         <div>
-          <label htmlFor="kot-player-name" className="mb-1.5 block text-sm font-bold text-[#1F2421]">
+          <label htmlFor="kot-player-name" className="mb-1.5 block text-sm font-bold text-[#1F2421] max-lg:landscape:mb-1 max-lg:landscape:text-xs">
             {translate(lang, 'lobby.playerNameLabel')}
           </label>
           <input
@@ -98,7 +98,7 @@ export function LobbyForm() {
               if (lastErrorKey) setErrorKey(null);
             }}
             placeholder={translate(lang, 'lobby.playerNamePlaceholder')}
-            className="w-full rounded-xl border-2 border-[#8B5A2B] bg-white px-3.5 py-2.5 text-base font-medium text-[#1F2421] outline-none focus:border-[#1E3A2F]"
+            className="w-full rounded-xl border-2 border-[#8B5A2B] bg-white px-3.5 py-2.5 text-base font-medium text-[#1F2421] outline-none focus:border-[#1E3A2F] max-lg:landscape:px-2.5 max-lg:landscape:py-1.5 max-lg:landscape:text-sm"
           />
         </div>
 
@@ -113,7 +113,7 @@ export function LobbyForm() {
           {translate(lang, 'lobby.createRoom')}
         </Button>
 
-        <div className="flex items-center gap-3 py-1">
+        <div className="flex items-center gap-3 py-1 max-lg:landscape:py-0">
           <div className="h-[2px] flex-1 bg-[#E4DEC9]" />
           <span className="text-xs font-bold tracking-wider text-[#525B56]">
             {translate(lang, 'lobby.orJoin')}
@@ -121,9 +121,9 @@ export function LobbyForm() {
           <div className="h-[2px] flex-1 bg-[#E4DEC9]" />
         </div>
 
-        <form onSubmit={handleJoin} className="space-y-3">
+        <form onSubmit={handleJoin} className="space-y-3 max-lg:landscape:space-y-2">
           <div>
-            <label htmlFor="kot-room-code" className="mb-1.5 block text-sm font-bold text-[#1F2421]">
+            <label htmlFor="kot-room-code" className="mb-1.5 block text-sm font-bold text-[#1F2421] max-lg:landscape:mb-1 max-lg:landscape:text-xs">
               {translate(lang, 'lobby.roomCodeLabel')}
             </label>
             <input
@@ -136,7 +136,7 @@ export function LobbyForm() {
                 if (lastErrorKey) setErrorKey(null);
               }}
               placeholder={translate(lang, 'lobby.roomCodePlaceholder')}
-              className="w-full rounded-xl border-2 border-[#8B5A2B] bg-white px-3.5 py-2.5 text-base font-bold tracking-widest text-[#1F2421] uppercase outline-none focus:border-[#1E3A2F]"
+              className="w-full rounded-xl border-2 border-[#8B5A2B] bg-white px-3.5 py-2.5 text-base font-bold tracking-widest text-[#1F2421] uppercase outline-none focus:border-[#1E3A2F] max-lg:landscape:px-2.5 max-lg:landscape:py-1.5 max-lg:landscape:text-sm"
             />
           </div>
           <Button

@@ -6,7 +6,7 @@
 - **Domain:** `ui`
 - **Depends:** `FND-02`, `FND-03`, `ENG-02`, `ENG-03`, `AUD-01`
 - **Requires Decisions:** `PD-01`, `PD-03`, `PD-05`
-- **Status:** `[~]`
+- **Status:** `[x]`
 
 ---
 
@@ -34,11 +34,11 @@ Implement the pre-match classroom onboarding and room management screens: **Land
 
 ## 3. Subtasks
 
-- [ ] Build `LobbyForm.tsx` & thin `LandingPage.tsx` implementing nickname persistence (`kot_player_name`), Create/Join room flows, `?room=CODE` query parsing, cold-start connection indicator, and localized validation errors (`docs/screens/landing-lobby.md`).
-- [ ] Build `RoomHeaderBar.tsx`, `BenchPreviewCard.tsx` (live `Row 3 -> Row 2 -> Row 1` visual bench preview), `HostSettingsCard.tsx` (`PD-01`: Target Score `5/10/15/20`, Difficulty `Chill/Normal/Strict`, Rare Items toggle, AI Bots toggle), and thin `WaitingRoomPage.tsx` (`docs/screens/room-waiting.md`).
-- [ ] Build `TutorialModal.tsx` with the 4 skippable story/mechanic cards (`kot_tutorial_seen`), inline `EN / বাংলা` toggle, and **Skip / Back / Next** tactile Lucide buttons (`docs/screens/tutorial-and-help.md`).
-- [ ] Build `HowToPlayModal.tsx` documenting all 17 Common/Rare items, charge/cancel timings, fake-outs, `150ms` grace fairness, Rage Mode, `-1` penalties, and desktop/mobile controls, plus a **Replay Tutorial** trigger.
-- [ ] Verify strict feature isolation (`features/lobby/` never imports `features/tutorial/` directly; pages compose them cleanly) and write component tests for first-visit tutorial skip/complete, `en`/`bn` switching, and Host vs. Guest controls.
+- [x] Build `LobbyForm.tsx` & thin `LandingPage.tsx` implementing nickname persistence (`kot_player_name`), Create/Join room flows, `?room=CODE` query parsing, cold-start connection indicator, and localized validation errors (`docs/screens/landing-lobby.md`).
+- [x] Build `RoomHeaderBar.tsx`, `BenchPreviewCard.tsx` (live `Row 3 -> Row 2 -> Row 1` visual bench preview), `HostSettingsCard.tsx` (`PD-01`: Target Score `5/10/15/20`, Difficulty `Chill/Normal/Strict`, Rare Items toggle, AI Bots toggle), and thin `WaitingRoomPage.tsx` (`docs/screens/room-waiting.md`).
+- [x] Build `TutorialModal.tsx` with the 4 skippable story/mechanic cards (`kot_tutorial_seen`), inline `EN / বাংলা` toggle, and **Skip / Back / Next** tactile Lucide buttons (`docs/screens/tutorial-and-help.md`).
+- [x] Build `HowToPlayModal.tsx` documenting all 17 Common/Rare items, charge/cancel timings, fake-outs, `150ms` grace fairness, Rage Mode, `-1` penalties, and desktop/mobile controls, plus a **Replay Tutorial** trigger.
+- [x] Verify strict feature isolation (`features/lobby/` never imports `features/tutorial/` directly; pages compose them cleanly) and write component tests for first-visit tutorial skip/complete, `en`/`bn` switching, and Host vs. Guest controls.
 
 ---
 

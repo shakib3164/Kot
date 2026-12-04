@@ -6,7 +6,7 @@
 - **Domain:** `release`
 - **Depends:** `UI-03`
 - **Requires Decisions:** `—`
-- **Status:** `[~]`
+- **Status:** `[x]`
 
 ---
 
@@ -26,10 +26,10 @@ Conduct hands-on local playtesting across desktop and mobile viewports (solo wit
 
 ## 3. Subtasks
 
-- [ ] Playtest full flow (`Landing -> Tutorial -> Waiting Room + AI Bots -> Classroom Stage -> Round End -> Match Summary -> Play Again`).
-- [ ] Verify `EN / বাংলা` live toggle, procedural Web Audio SFX + mute toggle, `Space` + touch hold-to-charge / release-to-cancel, and mobile landscape responsiveness.
-- [ ] Fix any discovered bugs and add regression tests for each fix.
-- [ ] Pass `npm run check` with `0` errors and `0` warnings.
+- [x] Playtest full flow (`Landing -> Tutorial -> Waiting Room + AI Bots -> Classroom Stage -> Round End -> Match Summary -> Play Again`).
+- [x] Verify `EN / বাংলা` live toggle, procedural Web Audio SFX + mute toggle, `Space` + touch hold-to-charge / release-to-cancel, and mobile landscape responsiveness.
+- [x] Fix any discovered bugs and add regression tests for each fix.
+- [x] Pass `npm run check` with `0` errors and `0` warnings.
 
 ---
 

@@ -41,7 +41,7 @@ This file is the live execution tracker for **Kot!**. `scripts/check-docs.mjs` v
 | `UI-01` | 5 | `ui` | [`UI-01-lobby-and-tutorial.md`](./plan/ui/UI-01-lobby-and-tutorial.md) | `FND-02`, `FND-03`, `ENG-02`, `ENG-03`, `AUD-01` | `PD-01`, `PD-03`, `PD-05` | `[x]` |
 | `UI-02` | 5 | `ui` | [`UI-02-hud-and-responsive.md`](./plan/ui/UI-02-hud-and-responsive.md) | `FND-02`, `FND-03`, `ENG-02`, `GFX-02`, `AUD-01` | `PD-04`, `PD-05` | `[x]` |
 | `UI-03` | 6 | `ui` | [`UI-03-round-and-match-end.md`](./plan/ui/UI-03-round-and-match-end.md) | `UI-01`, `UI-02` | `PD-02` | `[x]` |
-| `REL-00` | 7 | `release` | [`REL-00-playtest-and-bugfix.md`](./plan/release/REL-00-playtest-and-bugfix.md) | `UI-03` | — | `[~]` |
+| `REL-00` | 7 | `release` | [`REL-00-playtest-and-bugfix.md`](./plan/release/REL-00-playtest-and-bugfix.md) | `UI-03` | — | `[x]` |
 | `REL-01` | 8 | `release` | [`REL-01-qa-and-render-deploy.md`](./plan/release/REL-01-qa-and-render-deploy.md) | `REL-00`, `ENG-02`, `ENG-03`, `GFX-02`, `AUD-01`, `UI-03` | `PD-06` | `[ ]` |
 
 ---
@@ -92,6 +92,7 @@ Every completed (`[x]`) chunk must append a row here and include its learner not
 | 2026-12-05 | `UI-01` | `feat/UI-01-lobby-and-tutorial` | Built Landing Lobby, Waiting Room (bench preview, host settings, bots), 4-card skippable TutorialModal, HowToPlayModal, and component tests. | [`UI-01-lobby-and-tutorial.md`](./learn/UI-01-lobby-and-tutorial.md) |
 | 2026-12-05 | `UI-02` | `feat/UI-02-hud-and-responsive` | Built `TopHudBar`, `NextItemCard` vector preview, 60fps `ThrowControlDock`, `useThrowInput` (`Space`/touch/blur cancel), `useClassroomAudioSync`, `ClassroomPage`, and HUD tests. | [`UI-02-hud-and-responsive.md`](./learn/UI-02-hud-and-responsive.md) |
 | 2026-12-05 | `UI-03` | `feat/UI-03-round-and-match-end` | Built `RoundEndModal`, `PodiumDisplay`, `MatchSummaryModal`, wired full screen lifecycle in `App.tsx`, and added summary/localization tests. | [`UI-03-round-and-match-end.md`](./learn/UI-03-round-and-match-end.md) |
+| 2026-12-05 | `REL-00` | `feat/REL-00-playtest-and-bugfix` | Completed playtesting & bug-fix pass: selectable `botCount`, `MAX_PLAYERS = 9`, `100ms` grace, pointer-capture throw fix, red caught tint, compact `RoundEndModal`, fixed footers, fullscreen toggle, and mobile portrait/landscape layouts. | [`REL-00-playtest-and-bugfix.md`](./learn/REL-00-playtest-and-bugfix.md) |
 
 ---
 

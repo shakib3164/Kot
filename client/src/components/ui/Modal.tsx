@@ -1,0 +1,57 @@
+import type { ReactNode } from 'react';
+import { X } from 'lucide-react';
+import { Button } from './Button';
+
+export interface ModalProps {
+  open: boolean;
+  title: string;
+  onClose?: () => void;
+  closeLabel?: string;
+  headerRight?: ReactNode;
+  children: ReactNode;
+  maxWidthClass?: string;
+}
+
+export function Modal({
+  open,
+  title,
+  onClose,
+  closeLabel = 'Close',
+  headerRight,
+  children,
+  maxWidthClass = 'max-w-lg',
+}: ModalProps) {
+  if (!open) {
+    return null;
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
+      <div
+        className={`notebook-paper flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl ${maxWidthClass}`}
+      >
+        <header className="flex items-center justify-between gap-2 border-b-2 border-[#8B5A2B] bg-[#1E3A2F] px-4 py-3 text-[#F8F6EC]">
+          <h2 className="text-base font-bold sm:text-lg">{title}</h2>
+          <div className="flex items-center gap-2">
+            {headerRight}
+            {onClose ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={onClose}
+                aria-label={closeLabel}
+                icon={<X size={18} strokeWidth={2.25} />}
+              />
+            ) : null}
+          </div>
+        </header>
+        <div className="overflow-y-auto p-4 sm:p-5">{children}</div>
+      </div>
+    </div>
+  );
+}

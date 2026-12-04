@@ -8,7 +8,7 @@
 
 ## 1. Layer Stack
 
-1. **Base Layer (`ClassroomCanvas`):** Full-container DPR-aware `1280 × 720` HTML5 Canvas 2D rendering the chalkboard, teacher rig, 3 rows of wooden benches seated back-to-front, student rigs, desk items, projectile arcs, splats, and localized speech bubbles at 60fps.
+1. **Base Layer (`ClassroomCanvas`):** Full-container DPR-aware `1920 × 1080` (1080p) HTML5 Canvas 2D rendering the chalkboard, teacher rig, 3 rows of wooden benches seated back-to-front, student rigs, desk items, projectile arcs, splats, and localized speech bubbles at 60fps.
 2. **Top HUD Bar (Compact Non-Occluding Overlay):**
    - **Left:** Round badge (`Round 3`) + Target Score pill (`Target` Lucide icon + `10 pts`) + Teacher State Pill (`WRITING` in Chalk Green `#2E8B57`, `WAIT…` in Chalk Yellow `#F4D35E`, `WATCHING!` in Red Marker `#D64545`, plus `Flame` icon badge when **Rage Mode** is active).
    - **Center:** Compact live leaderboard chips (top 4 + local player always visible with live tabular scores).

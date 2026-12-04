@@ -12,7 +12,7 @@
 
 ## 1. Objective
 
-Build the DPR-aware `1280 × 720` HTML5 Canvas 2D classroom stage (`client/src/game/stage/` and `client/src/game/rigs/`): warm classroom architecture, slate-green chalkboard with dynamic equations, 3 wooden bench rows with backbencher seating projection, and articulated human-like 2D student & teacher character rigs reading Zustand state at 60fps.
+Build the DPR-aware `1920 × 1080` (1080p) HTML5 Canvas 2D classroom stage (`client/src/game/stage/` and `client/src/game/rigs/`): warm classroom architecture, slate-green chalkboard with dynamic equations, 3 wooden bench rows with backbencher seating projection, and articulated human-like 2D student & teacher character rigs reading Zustand state at 60fps.
 
 ---
 
@@ -32,7 +32,7 @@ Build the DPR-aware `1280 × 720` HTML5 Canvas 2D classroom stage (`client/src/g
 
 ## 3. Subtasks
 
-- [ ] Implement `viewport.ts` handling `1280 × 720` aspect-preserving DPR scaling (`dpr <= 2`) and mapping `@kot/shared` `(row, xNorm)` bench seats to exact 2D canvas coordinates and depth scales (`Row 1: 0.86`, `Row 2: 0.94`, `Row 3: 1.02`).
+- [ ] Implement `viewport.ts` handling `1920 × 1080` aspect-preserving DPR scaling (`dpr <= 2`) and mapping `@kot/shared` `(row, xNorm)` bench seats to exact 2D canvas coordinates and depth scales (`Row 1: 0.86`, `Row 2: 0.94`, `Row 3: 1.02`).
 - [ ] Implement `drawClassroomBg.ts`, `drawChalkboard.ts`, and `drawBenches.ts` matching `docs/DESIGN_SYSTEM.md` (`#1E3A2F` slate green chalkboard, `#8B5A2B` wood frame, `#F5F0E1` walls, `#A46B39`/`#7C4D25` layered wooden desks) with progressive chalk writing strokes.
 - [ ] Implement `rigAppearance.ts` generating deterministic human hair, skin tone, glasses/ribbon, and collar accents per `playerId`.
 - [ ] Implement `drawStudentRig.ts` rendering articulated human-like head, torso, upper/lower arms, hands, notebook, desk item preview, nameplate/score pill, and base poses (`idle`, `charging`, `throwing`, `caught` standing *kan dhora*).

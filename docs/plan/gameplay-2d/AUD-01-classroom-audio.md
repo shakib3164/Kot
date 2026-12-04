@@ -6,7 +6,7 @@
 - **Domain:** `gameplay-2d`
 - **Depends:** `FND-02`, `FND-03`
 - **Requires Decisions:** `PD-05`
-- **Status:** `[ ]`
+- **Status:** `[x]`
 
 ---
 
@@ -28,14 +28,14 @@ Implement the zero-asset procedural Web Audio API sound synthesizer (`client/src
 
 ## 3. Subtasks
 
-- [ ] Implement `audioContext.ts` managing lazy `AudioContext` creation/resumption on first `pointerdown`/`keydown` event, master `GainNode` mute ramping (click-free `15ms` gain ramp), and graceful no-op fallback in headless/SSR test environments.
-- [ ] Implement `synthVoices.ts` synthesizing all cues specified in `docs/RENDERING_AND_AUDIO.md` Section 4:
+- [x] Implement `audioContext.ts` managing lazy `AudioContext` creation/resumption on first `pointerdown`/`keydown` event, master `GainNode` mute ramping (click-free `15ms` gain ramp), and graceful no-op fallback in headless/SSR test environments.
+- [x] Implement `synthVoices.ts` synthesizing all cues specified in `docs/RENDERING_AND_AUDIO.md` Section 4:
   - Continuous `chalk_loop` (bandpass noise + rhythmic scribble envelope, stopping **immediately** when teacher leaves `WRITING`!)
   - `telegraph_tick`, continuous pitch-rising `charge_hum` (`0% -> 100%`), `charge_cancel`, and `throw_whoosh`
   - Distinct impacts: `impact_common`, `impact_egg` (wet crack/splat), `impact_metal` (`brick_phone` / `geometry_box`), `impact_splash` (`water_balloon`), `impact_heavy` (`full_brick` / `shoe`)
   - `caught_sting` + teacher scold murmur, `round_end` school bell, and `match_win` fanfare
-- [ ] Implement `classroomAudio.ts` subscribing cleanly to `uiStore.audioMuted` and exposing semantic methods (`syncTeacherState`, `startChargeHum`, `stopChargeHum`, `playLaunch`, `playImpact(itemId)`, `playCaught`, `playRoundEnd`, `playMatchWin`).
-- [ ] Write Vitest unit tests with a lightweight `AudioContext` mock verifying chalk-loop start/stop on `WRITING -> TELEGRAPH`, charge hum cancellation, and mute gating.
+- [x] Implement `classroomAudio.ts` subscribing cleanly to `uiStore.audioMuted` and exposing semantic methods (`syncTeacherState`, `startChargeHum`, `stopChargeHum`, `playLaunch`, `playImpact(itemId)`, `playCaught`, `playRoundEnd`, `playMatchWin`).
+- [x] Write Vitest unit tests with a lightweight `AudioContext` mock verifying chalk-loop start/stop on `WRITING -> TELEGRAPH`, charge hum cancellation, and mute gating.
 
 ---
 

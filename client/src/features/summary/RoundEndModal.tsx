@@ -81,16 +81,17 @@ export function RoundEndModal() {
           </Badge>
         </div>
       }
-      maxWidthClass="max-w-xl"
+      maxWidthClass="max-w-md"
+      heightClass="h-auto max-h-[82vh]"
     >
-      <div className="space-y-4 text-sm text-[#1F2421]">
+      <div className="flex flex-col justify-between gap-5 text-sm text-[#1F2421]">
         <div>
           <div className="mb-2 font-bold text-[#1E3A2F]">
             {translate(lang, 'roundEnd.yourUpdateHeader')}
           </div>
           <div
             data-testid="round-end-player-update"
-            className={`flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3.5 ${deltaStyle.cardClass}`}
+            className={`flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 ${deltaStyle.cardClass}`}
           >
             <div className="flex items-center gap-2.5 text-base font-bold">
               <DeltaIcon size={20} />
@@ -105,7 +106,7 @@ export function RoundEndModal() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4DEC9] pt-3">
           <span className="text-xs font-semibold text-[#525B56]">
             {translate(lang, 'roundEnd.nextIn', { sec: remainingSec })}
           </span>

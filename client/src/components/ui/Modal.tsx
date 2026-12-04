@@ -10,6 +10,7 @@ export interface ModalProps {
   headerRight?: ReactNode;
   children: ReactNode;
   maxWidthClass?: string;
+  heightClass?: string;
 }
 
 export function Modal({
@@ -20,6 +21,7 @@ export function Modal({
   headerRight,
   children,
   maxWidthClass = 'max-w-lg',
+  heightClass = 'h-[min(580px,88vh)]',
 }: ModalProps) {
   if (!open) {
     return null;
@@ -33,7 +35,7 @@ export function Modal({
       aria-label={title}
     >
       <div
-        className={`notebook-paper flex h-[min(580px,88vh)] w-full flex-col overflow-hidden rounded-2xl ${maxWidthClass}`}
+        className={`notebook-paper flex w-full flex-col overflow-hidden rounded-2xl ${heightClass} ${maxWidthClass}`}
       >
         <header className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-[#8B5A2B] bg-[#1E3A2F] px-4 py-3 text-[#F8F6EC]">
           <h2 className="truncate text-base font-bold sm:text-lg">{title}</h2>

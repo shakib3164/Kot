@@ -110,7 +110,12 @@
     "caughtHeader": "কট খেয়েছে ও কান ধরেছে (-১ পয়েন্ট)",
     "throwsHeader": "সফল নিশানা",
     "noThrows": "এই রাউন্ডে কোনো জিনিস লাগেনি।",
-    "standingsHeader": "বর্তমান পয়েন্ট তালিকা"
+    "standingsHeader": "বর্তমান পয়েন্ট তালিকা",
+    "yourUpdateHeader": "তোমার পয়েন্ট আপডেট",
+    "gainedPoints": "তুমি +{delta} {unit} পেয়েছ!",
+    "lostPoints": "তোমার {delta} {unit} কমেছে!",
+    "noPointChange": "এই রাউন্ডে পয়েন্ট পরিবর্তন হয়নি",
+    "totalScore": "মোট: {score} {unit}"
   },
   "matchEnd": {
     "winnerBanner": "{name} ক্লাসের সেরা ব্যাকবেঞ্চার!",

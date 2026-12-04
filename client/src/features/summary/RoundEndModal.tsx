@@ -1,4 +1,4 @@
-import { AlertTriangle, Clock, FastForward, Flame, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, Clock, FastForward, Flame, Minus, ShieldCheck, TrendingDown, TrendingUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { classroomAudio } from '../../audio';
 import { Badge } from '../../components/ui/Badge';
@@ -33,6 +33,37 @@ export function RoundEndModal() {
   if (!summary || room?.phase === 'MATCH_END') return null;
 
   const isHost = room?.hostId === localId;
+  const currentStanding = summary.standings.find((s) => s.playerId === localId);
+  const currentPlayer = room?.players.find((p) => p.id === localId);
+  const currentScore = currentStanding?.score ?? currentPlayer?.score ?? 0;
+  const delta = localId ? (summary.pointsDeltaByPlayer[localId] ?? 0) : 0;
+  const unit = translate(lang, 'common.pointsShort');
+
+  const deltaStyle =
+    delta > 0
+      ? {
+          cardClass: 'border-[#2E8B57] bg-[#2E8B57]/12 text-[#1D5E3A]',
+          badgeTone: 'green' as const,
+          badgeLabel: `+${delta}`,
+          statusText: translate(lang, 'roundEnd.gainedPoints', { delta, unit }),
+          Icon: TrendingUp,
+        }
+      : delta < 0
+        ? {
+            cardClass: 'border-[#D64545] bg-[#D64545]/12 text-[#982929]',
+            badgeTone: 'red' as const,
+            badgeLabel: `${delta}`,
+            statusText: translate(lang, 'roundEnd.lostPoints', { delta: Math.abs(delta), unit }),
+            Icon: TrendingDown,
+          }
+        : {
+            cardClass: 'border-[#E4DEC9] bg-white text-[#525B56]',
+            badgeTone: 'neutral' as const,
+            badgeLabel: '0',
+            statusText: translate(lang, 'roundEnd.noPointChange'),
+            Icon: Minus,
+          };
+  const DeltaIcon = deltaStyle.Icon;
 
   return (
     <Modal
@@ -93,30 +124,22 @@ export function RoundEndModal() {
 
         <div>
           <div className="mb-1.5 font-bold text-[#1E3A2F]">
-            {translate(lang, 'roundEnd.standingsHeader')}
+            {translate(lang, 'roundEnd.yourUpdateHeader')}
           </div>
-          <div className="space-y-1.5">
-            {summary.standings.map((s) => {
-              const delta = summary.pointsDeltaByPlayer[s.playerId] ?? 0;
-              return (
-                <div
-                  key={s.playerId}
-                  className="flex items-center justify-between rounded-lg border border-[#E4DEC9] bg-white px-3 py-1.5"
-                >
-                  <span className="font-bold">{s.playerName}</span>
-                  <div className="flex items-center gap-2 tabular-nums">
-                    {delta !== 0 ? (
-                      <Badge tone={delta > 0 ? 'green' : 'red'}>
-                        {delta > 0 ? `+${delta}` : `${delta}`}
-                      </Badge>
-                    ) : null}
-                    <span className="font-extrabold">
-                      {`${s.score} ${translate(lang, 'common.pointsShort')}`}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
+          <div
+            data-testid="round-end-player-update"
+            className={`flex items-center justify-between gap-3 rounded-xl border-2 px-3.5 py-2.5 ${deltaStyle.cardClass}`}
+          >
+            <div className="flex items-center gap-2 font-bold">
+              <DeltaIcon size={18} />
+              <span>{deltaStyle.statusText}</span>
+            </div>
+            <div className="flex items-center gap-2 tabular-nums">
+              <Badge tone={deltaStyle.badgeTone}>{deltaStyle.badgeLabel}</Badge>
+              <span className="font-extrabold text-[#1F2421]">
+                {translate(lang, 'roundEnd.totalScore', { score: currentScore, unit })}
+              </span>
+            </div>
           </div>
         </div>
 

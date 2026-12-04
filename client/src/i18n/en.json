@@ -110,7 +110,12 @@
     "caughtHeader": "Caught & Scolded (-1 pt)",
     "throwsHeader": "Throws Landed",
     "noThrows": "No items landed this round.",
-    "standingsHeader": "Live Standings"
+    "standingsHeader": "Live Standings",
+    "yourUpdateHeader": "Your Point Update",
+    "gainedPoints": "You gained +{delta} {unit}!",
+    "lostPoints": "You lost {delta} {unit}!",
+    "noPointChange": "No point change this round",
+    "totalScore": "Total: {score} {unit}"
   },
   "matchEnd": {
     "winnerBanner": "{name} Rules the Classroom!",

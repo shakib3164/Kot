@@ -68,7 +68,7 @@ describe('UI-03 RoundEndModal & MatchSummaryModal', () => {
     cleanup();
   });
 
-  it('renders multi-player caught list and Host-only Next Round button in RoundEndModal', () => {
+  it('shows only current player point update (gained/lost/neutral) instead of all-player standings', () => {
     const nextSpy = vi.spyOn(socketClient, 'emitNextRound').mockImplementation(() => {});
     useGameStore.getState().setIdentity('p1', 'tok1');
     useGameStore.getState().setRoom(makeRoom('IN_MATCH', 'p1'));
@@ -78,16 +78,30 @@ describe('UI-03 RoundEndModal & MatchSummaryModal', () => {
     expect(screen.getByText('Round 3 Complete')).toBeDefined();
     expect(screen.getByText('Rafi (-1 -> 2)')).toBeDefined();
     expect(screen.getByText('Nadia (-0 -> 0)')).toBeDefined();
+    expect(screen.queryByText('Live Standings')).toBeNull();
+    expect(screen.getByText('You gained +2 pts!')).toBeDefined();
+    expect(screen.getByText('Total: 6 pts')).toBeDefined();
 
     fireEvent.click(screen.getByRole('button', { name: 'Next Round Now' }));
     expect(nextSpy).toHaveBeenCalledTimes(1);
 
-    // Guest view hides Next Round Now
+    // Guest view (p2) hides Next Round Now and highlights lost point
     act(() => {
       useGameStore.getState().setIdentity('p2', 'tok2');
     });
     rerender(<RoundEndModal />);
     expect(screen.queryByRole('button', { name: 'Next Round Now' })).toBeNull();
+    expect(screen.getByText('You lost 1 pts!')).toBeDefined();
+    expect(screen.getByText('Total: 2 pts')).toBeDefined();
+    expect(screen.queryByText('Total: 6 pts')).toBeNull();
+
+    // Neutral view (p3) shows no point change
+    act(() => {
+      useGameStore.getState().setIdentity('p3', 'tok3');
+    });
+    rerender(<RoundEndModal />);
+    expect(screen.getByText('No point change this round')).toBeDefined();
+    expect(screen.getByText('Total: 0 pts')).toBeDefined();
   });
 
   it('renders podium, Bangla awards, and Host Play Again in MatchSummaryModal', () => {

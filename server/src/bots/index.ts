@@ -1,9 +1,9 @@
-import type { RngFn } from '../engine';
-import type { BotController } from '../rooms/botBridge';
-import { stepBots, syncBotsForRoom } from './botBrain';
+import type { RngFn } from '../engine/index.js';
+import type { BotController } from '../rooms/botBridge.js';
+import { stepBots, syncBotsForRoom } from './botBrain.js';
 
-export * from './botProfiles';
-export * from './botBrain';
+export * from './botProfiles.js';
+export * from './botBrain.js';
 
 export function createBotController(rng: RngFn = Math.random): BotController {
   return {

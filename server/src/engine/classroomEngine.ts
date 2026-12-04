@@ -6,13 +6,13 @@ import {
   type RoundThrowRecord, type TeacherStateChangedPayload, type ThrowImpactPayload,
   type ThrowLaunchedPayload,
 } from '@kot/shared';
-import { buildMatchSummary, buildRoundSummary } from './awards';
-import type { RngFn } from './rng';
-import { advanceTeacherState, createWritingState, type InternalTeacherState } from './teacherMachine';
+import { buildMatchSummary, buildRoundSummary } from './awards.js';
+import type { RngFn } from './rng.js';
+import { advanceTeacherState, createWritingState, type InternalTeacherState } from './teacherMachine.js';
 import {
   makePlayer, reassignPlayerSeats, resolvePlayerChargesAndProjectiles,
   type MutableInternalPlayer,
-} from './throwResolver';
+} from './throwResolver.js';
 
 export interface ClassroomRoomState {
   roomCode: string;

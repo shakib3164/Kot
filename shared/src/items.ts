@@ -4,8 +4,8 @@ import {
   RARE_CHARGE_MS,
   RARE_DROP_WEIGHT,
   RARE_POINTS,
-} from './constants';
-import type { CommonItemId, ItemId, ItemTier, RareItemId } from './types';
+} from './constants.js';
+import type { CommonItemId, ItemId, ItemTier, RareItemId } from './types.js';
 
 export interface ItemSpec {
   readonly id: ItemId;

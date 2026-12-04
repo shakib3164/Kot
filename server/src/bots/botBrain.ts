@@ -7,8 +7,8 @@ import {
   startCharge,
   type ClassroomRoomState,
   type RngFn,
-} from '../engine';
-import { BOT_PROFILES, DIFFICULTY_REACTION_SCALE, type BotProfile } from './botProfiles';
+} from '../engine/index.js';
+import { BOT_PROFILES, DIFFICULTY_REACTION_SCALE, type BotProfile } from './botProfiles.js';
 
 interface BotMemory {
   nextChargeAtMs: number | null;

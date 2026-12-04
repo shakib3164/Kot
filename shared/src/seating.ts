@@ -1,5 +1,5 @@
-import { MAX_PLAYERS, MAX_SEATS_PER_ROW } from './constants';
-import type { BenchRow, SeatAssignment } from './types';
+import { MAX_PLAYERS, MAX_SEATS_PER_ROW } from './constants.js';
+import type { BenchRow, SeatAssignment } from './types.js';
 
 const ROW_ORDER: readonly BenchRow[] = [3, 2, 1];
 

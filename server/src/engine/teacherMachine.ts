@@ -6,7 +6,7 @@ import {
   type TeacherDifficulty,
   type TeacherState,
 } from '@kot/shared';
-import { randomRangeMs, type RngFn } from './rng';
+import { randomRangeMs, type RngFn } from './rng.js';
 
 export interface InternalTeacherState {
   state: TeacherState;

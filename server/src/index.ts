@@ -1,10 +1,11 @@
 import http from 'node:http';
 import type { ClientToServerEvents, ServerToClientEvents } from '@kot/shared';
 import { Server } from 'socket.io';
-import { NOOP_BOT_CONTROLLER, type BotController } from './rooms/botBridge';
-import { RoomManager, type RoomBroadcastEvents } from './rooms/roomManager';
-import { createHttpApp } from './transport/httpApp';
-import { attachSocketHandlers, createSocketBroadcaster } from './transport/socketHandlers';
+import { createBotController } from './bots/index.js';
+import { type BotController } from './rooms/botBridge.js';
+import { RoomManager, type RoomBroadcastEvents } from './rooms/roomManager.js';
+import { createHttpApp } from './transport/httpApp.js';
+import { attachSocketHandlers, createSocketBroadcaster } from './transport/socketHandlers.js';
 
 export interface CreateKotServerOptions {
   botController?: BotController;
@@ -33,13 +34,13 @@ export function createKotServer(options: CreateKotServerOptions = {}) {
       onRoundEnded: (code, p) => broadcaster.onRoundEnded(code, p),
       onMatchEnded: (code, p) => broadcaster.onMatchEnded(code, p),
     },
-    options.botController ?? NOOP_BOT_CONTROLLER,
+    options.botController ?? createBotController(),
   );
 
   const app = createHttpApp(roomManager);
   const httpServer = http.createServer(app);
   const io = new Server<ClientToServerEvents, ServerToClientEvents>(httpServer, {
-    transports: ['websocket', 'polling'],
+    transports: ['polling', 'websocket'],
   });
 
   broadcaster = createSocketBroadcaster(io);

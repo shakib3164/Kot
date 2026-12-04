@@ -1,4 +1,4 @@
-import type { ClassroomRoomState } from '../engine';
+import type { ClassroomRoomState } from '../engine/index.js';
 
 export interface BotController {
   syncBotsForRoom(room: ClassroomRoomState, nowMs: number): void;

@@ -27,8 +27,8 @@ import {
   updateRoomSettings,
   type ClassroomRoomState,
   type EngineActionResult,
-} from '../engine';
-import { NOOP_BOT_CONTROLLER, type BotController } from './botBridge';
+} from '../engine/index.js';
+import { NOOP_BOT_CONTROLLER, type BotController } from './botBridge.js';
 
 const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const TICK_INTERVAL_MS = 50; // 20 Hz

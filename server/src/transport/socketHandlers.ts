@@ -9,7 +9,7 @@ import {
   type ServerToClientEvents,
 } from '@kot/shared';
 import type { Server, Socket } from 'socket.io';
-import type { RoomBroadcastEvents, RoomManager } from '../rooms/roomManager';
+import type { RoomBroadcastEvents, RoomManager } from '../rooms/roomManager.js';
 
 type KotServer = Server<ClientToServerEvents, ServerToClientEvents>;
 type KotSocket = Socket<ClientToServerEvents, ServerToClientEvents>;

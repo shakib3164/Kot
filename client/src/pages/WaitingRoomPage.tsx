@@ -35,16 +35,23 @@ export function WaitingRoomPage() {
             <HostSettingsCard />
 
             {isHost ? (
-              <Button
-                variant="primary"
-                size="lg"
-                disabled={!canStart}
-                onClick={handleStart}
-                icon={<Play size={20} strokeWidth={2.25} />}
-                className="w-full"
-              >
-                {translate(lang, 'waiting.startMatch')}
-              </Button>
+              <div className="space-y-1.5">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  disabled={!canStart}
+                  onClick={handleStart}
+                  icon={<Play size={20} strokeWidth={2.25} />}
+                  className="w-full"
+                >
+                  {translate(lang, 'waiting.startMatch')}
+                </Button>
+                {!canStart ? (
+                  <p className="text-center text-xs font-semibold text-[#525B56]">
+                    {translate(lang, 'errors.NOT_ENOUGH_PLAYERS')}
+                  </p>
+                ) : null}
+              </div>
             ) : (
               <div className="flex justify-center rounded-2xl border-2 border-[#8B5A2B]/40 bg-[#FFFDF7] p-4">
                 <Badge tone="chalk" icon={<Clock size={16} />}>

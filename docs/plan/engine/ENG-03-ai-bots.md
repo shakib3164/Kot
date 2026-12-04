@@ -6,7 +6,7 @@
 - **Domain:** `engine`
 - **Depends:** `ENG-01`
 - **Requires Decisions:** `PD-01`
-- **Status:** `[ ]`
+- **Status:** `[~]`
 
 ---
 

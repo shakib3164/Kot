@@ -79,7 +79,7 @@ export function ThrowControlDock() {
         onPointerCancel={onPointerCancel}
         onPointerLeave={onPointerUp}
         icon={isCaught ? <AlertTriangle size={22} /> : <Send size={22} strokeWidth={2.5} />}
-        className={`min-h-[60px] min-w-[180px] touch-none select-none ${
+        className={`h-[60px] w-full shrink-0 touch-none select-none sm:w-56 ${
           isHolding ? 'translate-y-[3px]' : ''
         }`}
         style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}

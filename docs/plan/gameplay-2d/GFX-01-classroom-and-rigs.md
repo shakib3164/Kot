@@ -6,7 +6,7 @@
 - **Domain:** `gameplay-2d`
 - **Depends:** `FND-02`, `FND-03`
 - **Requires Decisions:** `—`
-- **Status:** `[ ]`
+- **Status:** `[~]`
 
 ---
 

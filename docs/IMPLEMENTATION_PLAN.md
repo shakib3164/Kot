@@ -103,3 +103,4 @@ Record any approved deviation from chunk `Files owned`, Contract Lock, or archit
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-04 | `ENG-01` | Contract Amendment | Updated catch penalty from `-2` to `-1` (`CATCH_PENALTY_POINTS = 1`, `penaltyPoints: 1`) in `@kot/shared`, `i18n`, `AGENTS.md`, and `docs/GAME_RULES.md`. | User |
 | 2026-12-05 | `REL-00` | Contract Amendment | Replaced fixed `botsEnabled` auto-fill-to-4 with selectable `botCount` (`0..7`, capped by `MAX_PLAYERS - humanCount`) across `@kot/shared`, `server/src/bots/`, `HostSettingsCard`, and `i18n`. | User |
+| 2026-12-05 | `REL-00` | Gameplay Tuning | Tightened `WATCHING_GRACE_MS` by 50ms (`150ms -> 100ms`) in `@kot/shared`, `i18n`, and `AGENTS.md`. | User |

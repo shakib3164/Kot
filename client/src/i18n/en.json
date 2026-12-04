@@ -78,7 +78,7 @@
     "commonHeader": "Common (+1 pt · 1.8s charge)",
     "rareHeader": "Rare (+2 pts · 2.2s charge)",
     "teacherTitle": "Teacher States & Fairness",
-    "teacherRules": "Writing = safe. Telegraph = chalk stops before turning. Fake-Out = 0.4s shoulder glance. Watching = 2.5s–4s scan (with 150ms server ping grace). At 70%+ score, Teacher enters Rage Mode!"
+    "teacherRules": "Writing = safe. Telegraph = chalk stops before turning. Fake-Out = 0.4s shoulder glance. Watching = 2.5s–4s scan (with 100ms server ping grace). At 70%+ score, Teacher enters Rage Mode!"
   },
   "hud": {
     "round": "Round {round}",

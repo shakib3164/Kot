@@ -6,7 +6,7 @@
 - **Domain:** `foundation`
 - **Depends:** `DOC-00`
 - **Requires Decisions:** `PD-06`
-- **Status:** `[~]`
+- **Status:** `[x]`
 
 ---
 
@@ -35,15 +35,15 @@ Initialize Git (with `.githooks/pre-push`), scaffold the npm workspaces monorepo
 
 ## 3. Subtasks
 
-- [ ] Initialize Git repository (if not yet initialized), configure `core.hooksPath .githooks`, and create `.gitignore`.
-- [ ] Configure root `package.json` workspaces (`["shared", "client", "server"]`) and scripts (`dev`, `build`, `start`, `typecheck`, `lint`, `test`, `check:docs`, `check`).
-- [ ] Configure `tsconfig.base.json` (`strict: true`, `noUncheckedIndexedAccess: true`, `noImplicitOverride: true`) and minimal compiling entrypoints in `shared/`, `client/` (Vite `/socket.io` proxy to `localhost:3001`), and `server/`.
-- [ ] Implement `scripts/eslint-kot-plugin.mjs` enforcing:
+- [x] Initialize Git repository (if not yet initialized), configure `core.hooksPath .githooks`, and create `.gitignore`.
+- [x] Configure root `package.json` workspaces (`["shared", "client", "server"]`) and scripts (`dev`, `build`, `start`, `typecheck`, `lint`, `test`, `check:docs`, `check`).
+- [x] Configure `tsconfig.base.json` (`strict: true`, `noUncheckedIndexedAccess: true`, `noImplicitOverride: true`) and minimal compiling entrypoints in `shared/`, `client/` (Vite `/socket.io` proxy to `localhost:3001`), and `server/`.
+- [x] Implement `scripts/eslint-kot-plugin.mjs` enforcing:
   - `max-lines: 300`, no explicit `any`
   - Unidirectional boundaries (`shared`, `engine`, `transport`, `game`, `services/socket`, no cross-feature imports, thin `pages/`, no client/server cross-imports)
   - `kot/no-emoji-in-buttons` rejecting Unicode emojis inside `<button>` / `<Button>` JSX
-- [ ] Implement `scripts/check-docs.mjs` verifying `AGENTS.md < 12,000` chars, `IMPLEMENTATION_PLAN.md` <-> `docs/plan/**/*.md` sync, Activity Log + `docs/learn/<ID>-<slug>.md` for `[x]` chunks, Socket.IO event doc sync, and approved dependency lock.
-- [ ] Add smoke Vitest tests for `eslint-kot-plugin` / workspace wiring, `.githooks/pre-push`, and `.github/workflows/check.yml`.
+- [x] Implement `scripts/check-docs.mjs` verifying `AGENTS.md < 12,000` chars, `IMPLEMENTATION_PLAN.md` <-> `docs/plan/**/*.md` sync, Activity Log + `docs/learn/<ID>-<slug>.md` for `[x]` chunks, Socket.IO event doc sync, and approved dependency lock.
+- [x] Add smoke Vitest tests for `eslint-kot-plugin` / workspace wiring, `.githooks/pre-push`, and `.github/workflows/check.yml`.
 
 ---
 

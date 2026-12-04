@@ -1,0 +1,90 @@
+# Implementation Plan — Kot!
+
+This file is the live execution tracker for **Kot!**. `scripts/check-docs.mjs` validates that every chunk row below matches its corresponding file in `docs/plan/**/*.md`, and that every `[x]` chunk has both an **Activity Log** entry and a `docs/learn/<ID>-<slug>.md` learner note.
+
+---
+
+## Status Legend
+
+- `[ ]` — Pending (not started)
+- `[~]` — In progress (claimed on `feat/<ID>-<slug>`)
+- `[x]` — Complete (verified via `npm run check` with learner note & Activity Log entry)
+- `[!]` — Blocked (awaiting human input or `PD-*` sign-off)
+
+---
+
+## Contract Lock Policy
+
+1. **Protocol & Domain Lock (`FND-02`):** Once `FND-02` is marked `[x]`, `@kot/shared` types, item catalog IDs, Socket.IO event names, and Zod schemas are **locked**. Downstream chunks (`ENG-*`, `GFX-*`, `AUD-*`, `UI-*`) must consume `@kot/shared` without ad-hoc payload extensions.
+2. **Controlled Amendments:** If gameplay integration reveals a missing field or event, the contributor must:
+   - Document the change in `docs/NETWORK_PROTOCOL.md` (and `docs/GAME_RULES.md` if rule-affecting),
+   - Record an entry in the **Deviation Log** below, and
+   - Re-run `npm run check` across all workspaces.
+3. **File Ownership Isolation:** Parallel chunks within the same wave own strictly disjoint file paths so multiple branches never conflict cleanly.
+
+---
+
+## Wave-Ordered Chunk Schedule
+
+| ID | Wave | Domain | Slug / Plan File | Depends | Requires `PD-*` | Status |
+| :--- | :---: | :--- | :--- | :--- | :--- | :---: |
+| `DOC-00` | 0 | `foundation` | [`DOC-00-documentation.md`](./plan/foundation/DOC-00-documentation.md) | — | — | `[x]` |
+| `FND-01` | 1 | `foundation` | [`FND-01-scaffold-and-tooling.md`](./plan/foundation/FND-01-scaffold-and-tooling.md) | `DOC-00` | `PD-06` | `[~]` |
+| `FND-02` | 2 | `foundation` | [`FND-02-shared-protocol.md`](./plan/foundation/FND-02-shared-protocol.md) | `FND-01` | `PD-01`, `PD-02`, `PD-03`, `PD-04` | `[ ]` |
+| `FND-03` | 2 | `foundation` | [`FND-03-theme-i18n-and-ui.md`](./plan/foundation/FND-03-theme-i18n-and-ui.md) | `FND-01`, `FND-02` | `PD-01`, `PD-05` | `[ ]` |
+| `ENG-01` | 3 | `engine` | [`ENG-01-classroom-engine.md`](./plan/engine/ENG-01-classroom-engine.md) | `FND-02` | `PD-01`, `PD-02`, `PD-03`, `PD-04` | `[ ]` |
+| `GFX-01` | 3 | `gameplay-2d` | [`GFX-01-classroom-and-rigs.md`](./plan/gameplay-2d/GFX-01-classroom-and-rigs.md) | `FND-02`, `FND-03` | — | `[ ]` |
+| `ENG-02` | 4 | `engine` | [`ENG-02-socket-server.md`](./plan/engine/ENG-02-socket-server.md) | `ENG-01` | `PD-02`, `PD-03`, `PD-04`, `PD-06` | `[ ]` |
+| `ENG-03` | 4 | `engine` | [`ENG-03-ai-bots.md`](./plan/engine/ENG-03-ai-bots.md) | `ENG-01` | `PD-01` | `[ ]` |
+| `GFX-02` | 4 | `gameplay-2d` | [`GFX-02-throws-and-fx.md`](./plan/gameplay-2d/GFX-02-throws-and-fx.md) | `FND-02`, `GFX-01` | — | `[ ]` |
+| `AUD-01` | 4 | `gameplay-2d` | [`AUD-01-classroom-audio.md`](./plan/gameplay-2d/AUD-01-classroom-audio.md) | `FND-02`, `FND-03` | `PD-05` | `[ ]` |
+| `UI-01` | 5 | `ui` | [`UI-01-lobby-and-tutorial.md`](./plan/ui/UI-01-lobby-and-tutorial.md) | `FND-02`, `FND-03`, `ENG-02`, `ENG-03`, `AUD-01` | `PD-01`, `PD-03`, `PD-05` | `[ ]` |
+| `UI-02` | 5 | `ui` | [`UI-02-hud-and-responsive.md`](./plan/ui/UI-02-hud-and-responsive.md) | `FND-02`, `FND-03`, `ENG-02`, `GFX-02`, `AUD-01` | `PD-04`, `PD-05` | `[ ]` |
+| `UI-03` | 6 | `ui` | [`UI-03-round-and-match-end.md`](./plan/ui/UI-03-round-and-match-end.md) | `UI-01`, `UI-02` | `PD-02` | `[ ]` |
+| `REL-01` | 7 | `release` | [`REL-01-qa-and-render-deploy.md`](./plan/release/REL-01-qa-and-render-deploy.md) | `ENG-02`, `ENG-03`, `GFX-02`, `AUD-01`, `UI-03` | `PD-06` | `[ ]` |
+
+---
+
+## Wave Topology Diagram
+
+```mermaid
+flowchart TD
+  DOC00["Wave 0: DOC-00 Documentation"] --> FND01["Wave 1: FND-01 Scaffold & Tooling"]
+  FND01 --> FND02["Wave 2: FND-02 Shared Protocol"]
+  FND02 --> FND03["Wave 2: FND-03 Theme, i18n & UI"]
+  FND02 --> ENG01["Wave 3: ENG-01 Classroom Engine"]
+  FND03 --> GFX01["Wave 3: GFX-01 Classroom & Rigs"]
+  ENG01 --> ENG02["Wave 4: ENG-02 Socket Server"]
+  ENG01 --> ENG03["Wave 4: ENG-03 AI Bots"]
+  GFX01 --> GFX02["Wave 4: GFX-02 Throws & FX"]
+  FND03 --> AUD01["Wave 4: AUD-01 Classroom Audio"]
+  ENG02 --> UI01["Wave 5: UI-01 Lobby & Tutorial"]
+  ENG03 --> UI01
+  AUD01 --> UI01
+  ENG02 --> UI02["Wave 5: UI-02 HUD & Responsive"]
+  GFX02 --> UI02
+  AUD01 --> UI02
+  UI01 --> UI03["Wave 6: UI-03 Round & Match End"]
+  UI02 --> UI03
+  UI03 --> REL01["Wave 7: REL-01 QA & Render Deploy"]
+```
+
+---
+
+## Activity Log
+
+Every completed (`[x]`) chunk must append a row here and include its learner note under `docs/learn/<ID>-<slug>.md`.
+
+| Date | Chunk ID | Branch | Summary | Learner Note |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-04 | `DOC-00` | `stage-0` | Generated `AGENTS.md`, full `docs/` specification tree, 6 screen specs, 14 wave-ordered chunk plans, and seeded `PD-01`..`PD-06` for human sign-off. | [`DOC-00-documentation.md`](./learn/DOC-00-documentation.md) |
+
+---
+
+## Deviation Log
+
+Record any approved deviation from chunk `Files owned`, Contract Lock, or architectural defaults here.
+
+| Date | Chunk ID | Category | Description & Justification | Approved By |
+| :--- | :--- | :--- | :--- | :--- |
+| — | — | — | *No deviations logged.* | — |

@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --color-chalkboard: #1e3a2f;
+  --color-chalkboard-light: #244738;
+  --color-wood-frame: #8b5a2b;
+  --color-wall-cream: #f5f0e1;
+  --color-desk-wood: #a46b39;
+  --color-desk-shadow: #7c4d25;
+  --color-paper-card: #fffdf7;
+  --color-paper-rule: #e4dec9;
+  --color-ink: #1f2421;
+  --color-ink-muted: #525b56;
+  --color-chalk-yellow: #f4d35e;
+  --color-chalk-yellow-dark: #c8a227;
+  --color-danger-red: #d64545;
+  --color-safe-green: #2e8b57;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--color-wall-cream);
+    color: var(--color-ink);
+    font-family:
+      'Plus Jakarta Sans',
+      'Inter',
+      'Hind Siliguri',
+      'Noto Sans Bengali',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [lang='bn'] body,
+  .font-bn {
+    line-height: 1.55;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.notebook-paper {
+  background-color: var(--color-paper-card);
+  border: 2px solid var(--color-wood-frame);
+  box-shadow: 0 6px 0 0 rgba(124, 77, 37, 0.18);
+}
+
+.notebook-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--color-paper-rule) 31px,
+    var(--color-paper-rule) 32px
+  );
+}
+
+.chalkboard-surface {
+  background: linear-gradient(
+    180deg,
+    var(--color-chalkboard) 0%,
+    var(--color-chalkboard-light) 100%
+  );
+  border: 4px solid var(--color-wood-frame);
+  color: #f8f6ec;
+}

@@ -31,7 +31,7 @@ This file is the live execution tracker for **Kot!**. `scripts/check-docs.mjs` v
 | `DOC-00` | 0 | `foundation` | [`DOC-00-documentation.md`](./plan/foundation/DOC-00-documentation.md) | — | — | `[x]` |
 | `FND-01` | 1 | `foundation` | [`FND-01-scaffold-and-tooling.md`](./plan/foundation/FND-01-scaffold-and-tooling.md) | `DOC-00` | `PD-06` | `[x]` |
 | `FND-02` | 2 | `foundation` | [`FND-02-shared-protocol.md`](./plan/foundation/FND-02-shared-protocol.md) | `FND-01` | `PD-01`, `PD-02`, `PD-03`, `PD-04` | `[x]` |
-| `FND-03` | 2 | `foundation` | [`FND-03-theme-i18n-and-ui.md`](./plan/foundation/FND-03-theme-i18n-and-ui.md) | `FND-01`, `FND-02` | `PD-01`, `PD-05` | `[ ]` |
+| `FND-03` | 2 | `foundation` | [`FND-03-theme-i18n-and-ui.md`](./plan/foundation/FND-03-theme-i18n-and-ui.md) | `FND-01`, `FND-02` | `PD-01`, `PD-05` | `[x]` |
 | `ENG-01` | 3 | `engine` | [`ENG-01-classroom-engine.md`](./plan/engine/ENG-01-classroom-engine.md) | `FND-02` | `PD-01`, `PD-02`, `PD-03`, `PD-04` | `[ ]` |
 | `GFX-01` | 3 | `gameplay-2d` | [`GFX-01-classroom-and-rigs.md`](./plan/gameplay-2d/GFX-01-classroom-and-rigs.md) | `FND-02`, `FND-03` | — | `[ ]` |
 | `ENG-02` | 4 | `engine` | [`ENG-02-socket-server.md`](./plan/engine/ENG-02-socket-server.md) | `ENG-01` | `PD-02`, `PD-03`, `PD-04`, `PD-06` | `[ ]` |
@@ -80,6 +80,7 @@ Every completed (`[x]`) chunk must append a row here and include its learner not
 | 2026-12-04 | `DOC-00` | `stage-0` | Generated `AGENTS.md`, full `docs/` specification tree, 6 screen specs, 14 wave-ordered chunk plans, and seeded `PD-01`..`PD-06` for human sign-off. | [`DOC-00-documentation.md`](./learn/DOC-00-documentation.md) |
 | 2026-12-04 | `FND-01` | `feat/FND-01-scaffold-and-tooling` | Scaffolded npm workspaces (`shared`, `client`, `server`), strict TypeScript, custom ESLint boundary/no-emoji plugin, Vitest, `check-docs.mjs`, pre-push hook, and CI. | [`FND-01-scaffold-and-tooling.md`](./learn/FND-01-scaffold-and-tooling.md) |
 | 2026-12-04 | `FND-02` | `feat/FND-02-shared-protocol` | Implemented `@kot/shared` Contract Lock: constants, 17-item catalog, backbencher seating math, typed Socket.IO events, Zod validators, and unit tests. | [`FND-02-shared-protocol.md`](./learn/FND-02-shared-protocol.md) |
+| 2026-12-04 | `FND-03` | `feat/FND-03-theme-i18n-and-ui` | Built classroom theme tokens, tactile Lucide-icon UI primitives, `en`/`bn` dictionaries, Zustand stores, isolated `socketClient.ts`, and unit tests. | [`FND-03-theme-i18n-and-ui.md`](./learn/FND-03-theme-i18n-and-ui.md) |
 
 ---
 

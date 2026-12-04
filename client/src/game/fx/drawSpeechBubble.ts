@@ -1,12 +1,13 @@
 import type { LanguageCode } from '@kot/shared';
 import { translate } from '../../i18n';
-import { TEACHER_POS } from '../viewport';
+import { DEFAULT_STAGE_LAYOUT, type StageLayout } from '../viewport';
 
 export function drawTeacherSpeechBubble(
   ctx: CanvasRenderingContext2D,
   bubbleKey: string | null,
   lang: LanguageCode,
   isScolding: boolean,
+  layout: StageLayout = DEFAULT_STAGE_LAYOUT,
 ): void {
   if (!bubbleKey) return;
   const text = translate(lang, bubbleKey);
@@ -15,8 +16,8 @@ export function drawTeacherSpeechBubble(
   ctx.font = 'bold 21px "Plus Jakarta Sans", "Hind Siliguri", sans-serif';
   const boxW = 360;
   const boxH = 56;
-  const bx = TEACHER_POS.x + 62;
-  const by = TEACHER_POS.y - 148;
+  const bx = Math.min(layout.teacherPos.x + 62, layout.stageWidth - boxW - 16);
+  const by = layout.teacherPos.y - 148;
 
   ctx.fillStyle = '#FFFDF7';
   ctx.strokeStyle = isScolding ? '#D64545' : '#8B5A2B';

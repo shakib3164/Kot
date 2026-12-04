@@ -6,10 +6,11 @@ export interface TeacherRenderInput {
   readonly rageActive: boolean;
   readonly animTimeMs: number;
   readonly hitUntilMs: number;
+  readonly teacherPos?: { readonly x: number; readonly y: number };
 }
 
 export function drawTeacherRig(ctx: CanvasRenderingContext2D, input: TeacherRenderInput): void {
-  const { state, rageActive, animTimeMs, hitUntilMs } = input;
+  const { state, rageActive, animTimeMs, hitUntilMs, teacherPos = TEACHER_POS } = input;
   const isHit = animTimeMs < hitUntilMs;
   const staggerX = isHit ? Math.sin(animTimeMs * 0.09) * 10 : 0;
   const staggerY = isHit ? -4 : 0;
@@ -17,7 +18,7 @@ export function drawTeacherRig(ctx: CanvasRenderingContext2D, input: TeacherRend
   const jacketColor = '#3A4A58';
 
   ctx.save();
-  ctx.translate(TEACHER_POS.x + staggerX, TEACHER_POS.y + staggerY);
+  ctx.translate(teacherPos.x + staggerX, teacherPos.y + staggerY);
 
   // Subtle floor shadow
   ctx.fillStyle = 'rgba(31, 36, 33, 0.16)';

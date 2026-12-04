@@ -1,5 +1,5 @@
 import type { ActiveProjectile, BenchRow } from '@kot/shared';
-import { TEACHER_POS, projectSeatToStage } from '../viewport';
+import { DEFAULT_STAGE_LAYOUT, projectSeatToStage, type StageLayout } from '../viewport';
 import { drawItemSprite } from './drawItemSprite';
 
 const APEX_BY_ROW: Readonly<Record<BenchRow, number>> = {
@@ -19,12 +19,13 @@ export interface ArcSample {
 export function sampleProjectileArc(
   proj: ActiveProjectile,
   serverNowMs: number,
+  layout: StageLayout = DEFAULT_STAGE_LAYOUT,
 ): ArcSample {
-  const start = projectSeatToStage(proj.row, proj.xNorm);
+  const start = projectSeatToStage(proj.row, proj.xNorm, layout);
   const x0 = start.x + 18;
   const y0 = start.y - 68 * start.scale;
-  const x1 = TEACHER_POS.x;
-  const y1 = TEACHER_POS.y - 64;
+  const x1 = layout.teacherPos.x;
+  const y1 = layout.teacherPos.y - 64;
 
   const duration = Math.max(1, proj.impactAtMs - proj.launchedAtMs);
   const u = Math.min(1, Math.max(0, (serverNowMs - proj.launchedAtMs) / duration));
@@ -42,8 +43,9 @@ export function drawActiveProjectile(
   ctx: CanvasRenderingContext2D,
   proj: ActiveProjectile,
   serverNowMs: number,
+  layout: StageLayout = DEFAULT_STAGE_LAYOUT,
 ): void {
-  const sample = sampleProjectileArc(proj, serverNowMs);
+  const sample = sampleProjectileArc(proj, serverNowMs, layout);
   if (sample.u >= 1) return;
 
   // Motion trail
@@ -51,7 +53,7 @@ export function drawActiveProjectile(
   ctx.strokeStyle = proj.tier === 'rare' ? 'rgba(244, 211, 94, 0.55)' : 'rgba(255, 253, 247, 0.45)';
   ctx.lineWidth = proj.tier === 'rare' ? 6 : 4;
   ctx.lineCap = 'round';
-  const prevSample = sampleProjectileArc(proj, serverNowMs - 45);
+  const prevSample = sampleProjectileArc(proj, serverNowMs - 45, layout);
   ctx.beginPath();
   ctx.moveTo(prevSample.x, prevSample.y);
   ctx.lineTo(sample.x, sample.y);

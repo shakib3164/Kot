@@ -21,8 +21,8 @@ export function ClassroomPage() {
 
       <div className="relative my-1.5 min-h-0 flex-1 overflow-hidden rounded-2xl border-2 border-[#8B5A2B] landscape:my-0">
         <ClassroomCanvas
-          onRenderOverlay={(ctx, animTimeMs, serverNowMs) =>
-            fxManager.renderOverlay(ctx, animTimeMs, serverNowMs)
+          onRenderOverlay={(ctx, animTimeMs, serverNowMs, layout) =>
+            fxManager.renderOverlay(ctx, animTimeMs, serverNowMs, layout)
           }
         />
       </div>

@@ -8,7 +8,9 @@ import { drawChalkboard } from './stage/drawChalkboard';
 import { drawClassroomBg } from './stage/drawClassroomBg';
 import {
   computeViewportTransform,
+  getStageLayout,
   projectSeatToStage,
+  type StageLayout,
   type ViewportTransform,
 } from './viewport';
 
@@ -17,6 +19,7 @@ export interface ClassroomCanvasProps {
     ctx: CanvasRenderingContext2D,
     animTimeMs: number,
     serverNowMs: number,
+    layout: StageLayout,
   ) => void;
 }
 
@@ -84,20 +87,22 @@ export function ClassroomCanvas({ onRenderOverlay }: ClassroomCanvasProps) {
         transform.dpr * transform.offsetY,
       );
 
-      drawClassroomBg(ctx, rageActive);
-      drawChalkboard(ctx, teacherState, rageActive, animTimeMs);
+      const layout = getStageLayout(transform.isPortrait, transform.stageHeight);
+      drawClassroomBg(ctx, rageActive, layout);
+      drawChalkboard(ctx, teacherState, rageActive, animTimeMs, layout);
       drawTeacherRig(ctx, {
         state: teacherState,
         rageActive,
         animTimeMs,
         hitUntilMs,
+        teacherPos: layout.teacherPos,
       });
 
       for (const row of ROWS) {
         const rowPlayers = players.filter((p) => p.row === row);
-        drawBenchBack(ctx, row);
+        drawBenchBack(ctx, row, layout);
         for (const p of rowPlayers) {
-          const pos = projectSeatToStage(row, p.xNorm);
+          const pos = projectSeatToStage(row, p.xNorm, layout);
           drawStudentRig(ctx, {
             player: p,
             x: pos.x,
@@ -108,15 +113,15 @@ export function ClassroomCanvas({ onRenderOverlay }: ClassroomCanvasProps) {
             animTimeMs,
           });
         }
-        drawBenchFront(ctx, row);
+        drawBenchFront(ctx, row, layout);
         for (const p of rowPlayers) {
-          const pos = projectSeatToStage(row, p.xNorm);
+          const pos = projectSeatToStage(row, p.xNorm, layout);
           drawStudentDeskProps(ctx, p, pos.x, pos.y, pos.scale, p.id === state.playerId);
         }
       }
 
       if (overlayRef.current) {
-        overlayRef.current(ctx, animTimeMs, serverNowMs);
+        overlayRef.current(ctx, animTimeMs, serverNowMs, layout);
       }
 
       if (isLocalCaught) {

@@ -5,6 +5,7 @@ import {
   STAGE_HEIGHT,
   STAGE_WIDTH,
   computeViewportTransform,
+  getStageLayout,
   projectSeatToStage,
 } from '../viewport';
 
@@ -22,16 +23,22 @@ describe('1080p viewport & seat projection', () => {
     expect(vp.offsetY).toBe(0);
   });
 
-  it('fits 16:9 on landscape and scales to cover entire playing field on portrait', () => {
+  it('fits 16:9 on landscape and adapts portrait stage dimensions so every seat stays visible', () => {
     const landscape = computeViewportTransform(844, 390, 2);
+    expect(landscape.isPortrait).toBe(false);
+    expect(landscape.stageWidth).toBe(1920);
+    expect(landscape.stageHeight).toBe(1080);
     expect(landscape.scale).toBeCloseTo(390 / 1080);
     expect(landscape.offsetX).toBeGreaterThan(0);
     expect(landscape.offsetY).toBeCloseTo(0);
 
     const portrait = computeViewportTransform(375, 667, 2);
-    expect(portrait.scale).toBeCloseTo(667 / 1080);
-    expect(portrait.offsetX).toBeLessThan(0);
-    expect(portrait.offsetY).toBeCloseTo(0);
+    expect(portrait.isPortrait).toBe(true);
+    expect(portrait.stageWidth).toBe(1080);
+    expect(portrait.stageHeight).toBeGreaterThan(1080);
+    expect(portrait.scale).toBeCloseTo(375 / 1080);
+    expect(portrait.offsetX).toBeCloseTo(0);
+    expect(portrait.offsetY).toBeCloseTo(0, 0);
   });
 
   it('projects 8 backbencher seats from Row 3 forward with increasing depth scale', () => {
@@ -49,6 +56,17 @@ describe('1080p viewport & seat projection', () => {
     expect(projected[6]?.scale).toBe(0.86);
     expect(projected[0]!.y).toBeGreaterThan(projected[3]!.y);
     expect(projected[3]!.y).toBeGreaterThan(projected[6]!.y);
+  });
+
+  it('keeps all 9 seats within portrait stage bounds without side clipping', () => {
+    const layout = getStageLayout(true, 1920);
+    const seats = computeBackbencherSeats(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9']);
+    for (const s of seats) {
+      const pos = projectSeatToStage(s.row, s.xNorm, layout);
+      expect(pos.x).toBeGreaterThan(100);
+      expect(pos.x).toBeLessThan(layout.stageWidth - 100);
+      expect(pos.y).toBeLessThan(layout.stageHeight);
+    }
   });
 
   it('produces deterministic rig appearance per playerId', () => {

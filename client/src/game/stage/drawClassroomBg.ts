@@ -1,38 +1,52 @@
-import { STAGE_HEIGHT, STAGE_WIDTH } from '../viewport';
+import { DEFAULT_STAGE_LAYOUT, type StageLayout } from '../viewport';
 
-export function drawClassroomBg(ctx: CanvasRenderingContext2D, rageActive: boolean): void {
+export function drawClassroomBg(
+  ctx: CanvasRenderingContext2D,
+  rageActive: boolean,
+  layout: StageLayout = DEFAULT_STAGE_LAYOUT,
+): void {
+  const { stageWidth, stageHeight, wallHeight, isPortrait } = layout;
+
   // Warm plaster classroom wall (#F5F0E1)
   ctx.fillStyle = '#F5F0E1';
-  ctx.fillRect(0, 0, STAGE_WIDTH, STAGE_HEIGHT);
+  ctx.fillRect(0, 0, stageWidth, stageHeight);
 
   // Subtle floor perspective zone
   ctx.fillStyle = '#E6DEC6';
-  ctx.fillRect(0, 440, STAGE_WIDTH, STAGE_HEIGHT - 440);
+  ctx.fillRect(0, wallHeight, stageWidth, stageHeight - wallHeight);
 
   // Lower wooden wainscoting trim
   ctx.fillStyle = '#D5C7A3';
-  ctx.fillRect(0, 422, STAGE_WIDTH, 18);
+  ctx.fillRect(0, wallHeight - 18, stageWidth, 18);
   ctx.fillStyle = '#8B5A2B';
-  ctx.fillRect(0, 418, STAGE_WIDTH, 6);
+  ctx.fillRect(0, wallHeight - 22, stageWidth, 6);
 
   // Left & right sunlit classroom windows
-  drawWindow(ctx, 70, 82, 220, 270);
-  drawWindow(ctx, STAGE_WIDTH - 290, 82, 220, 270);
+  const winW = isPortrait ? 104 : 220;
+  const winH = isPortrait ? 190 : 270;
+  const winX = isPortrait ? 24 : 70;
+  const winY = isPortrait ? 68 : 82;
+  drawWindow(ctx, winX, winY, winW, winH);
+  drawWindow(ctx, stageWidth - winX - winW, winY, winW, winH);
 
   // Soft sunbeam diagonal wash
   ctx.save();
   ctx.fillStyle = rageActive ? 'rgba(214, 69, 69, 0.08)' : 'rgba(244, 211, 94, 0.11)';
   ctx.beginPath();
-  ctx.moveTo(70, 352);
-  ctx.lineTo(290, 352);
-  ctx.lineTo(660, STAGE_HEIGHT);
-  ctx.lineTo(180, STAGE_HEIGHT);
+  ctx.moveTo(winX, winY + winH);
+  ctx.lineTo(winX + winW, winY + winH);
+  ctx.lineTo(winX + winW + 370, stageHeight);
+  ctx.lineTo(winX + 110, stageHeight);
   ctx.closePath();
   ctx.fill();
   ctx.restore();
 
-  // Classroom wall clock above right side of chalkboard
-  drawWallClock(ctx, 1510, 128, 44);
+  // Classroom wall clock
+  if (isPortrait) {
+    drawWallClock(ctx, stageWidth - 76, winY + winH + 46, 32);
+  } else {
+    drawWallClock(ctx, 1510, 128, 44);
+  }
 }
 
 function drawWindow(

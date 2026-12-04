@@ -1,8 +1,12 @@
 import type { BenchRow } from '@kot/shared';
-import { ROW_GEOMETRY } from '../viewport';
+import { DEFAULT_STAGE_LAYOUT, type StageLayout } from '../viewport';
 
-export function drawBenchBack(ctx: CanvasRenderingContext2D, row: BenchRow): void {
-  const { deskY, scale, benchLeftX, benchWidth } = ROW_GEOMETRY[row];
+export function drawBenchBack(
+  ctx: CanvasRenderingContext2D,
+  row: BenchRow,
+  layout: StageLayout = DEFAULT_STAGE_LAYOUT,
+): void {
+  const { deskY, scale, benchLeftX, benchWidth } = layout.rows[row];
   const backH = Math.round(30 * scale);
   const backY = deskY + Math.round(18 * scale);
 
@@ -14,8 +18,12 @@ export function drawBenchBack(ctx: CanvasRenderingContext2D, row: BenchRow): voi
   ctx.restore();
 }
 
-export function drawBenchFront(ctx: CanvasRenderingContext2D, row: BenchRow): void {
-  const { deskY, scale, benchLeftX, benchWidth } = ROW_GEOMETRY[row];
+export function drawBenchFront(
+  ctx: CanvasRenderingContext2D,
+  row: BenchRow,
+  layout: StageLayout = DEFAULT_STAGE_LAYOUT,
+): void {
+  const { deskY, scale, benchLeftX, benchWidth } = layout.rows[row];
   const topH = Math.round(28 * scale);
   const frontH = Math.round(74 * scale);
   const x = benchLeftX - 28;

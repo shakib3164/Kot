@@ -64,6 +64,8 @@ export function ClassroomCanvas({ onRenderOverlay }: ClassroomCanvasProps) {
       const teacherState = match?.teacher.state ?? 'WRITING';
       const rageActive = match?.rageActive ?? false;
       const players = match?.players ?? state.room?.players ?? [];
+      const localPlayer = players.find((p) => p.id === state.playerId);
+      const isLocalCaught = localPlayer?.poseState === 'CAUGHT';
       const hitUntilMs =
         state.lastImpact && serverNowMs - state.lastImpact.serverNowMs < 350
           ? animTimeMs + 50
@@ -115,6 +117,22 @@ export function ClassroomCanvas({ onRenderOverlay }: ClassroomCanvasProps) {
 
       if (overlayRef.current) {
         overlayRef.current(ctx, animTimeMs, serverNowMs);
+      }
+
+      if (isLocalCaught) {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = 'rgba(214, 69, 69, 0.16)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const outerR = Math.hypot(cx, cy);
+        const vignette = ctx.createRadialGradient(cx, cy, outerR * 0.45, cx, cy, outerR);
+        vignette.addColorStop(0, 'rgba(214, 69, 69, 0)');
+        vignette.addColorStop(1, 'rgba(180, 30, 30, 0.28)');
+        ctx.fillStyle = vignette;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
       }
 
       rafId = window.requestAnimationFrame(renderFrame);

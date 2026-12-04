@@ -24,9 +24,9 @@ const VARIANT_CLASSES: Readonly<Record<ButtonVariant, string>> = {
 };
 
 const SIZE_CLASSES: Readonly<Record<ButtonSize, string>> = {
-  sm: 'min-h-[44px] px-3 py-1.5 text-sm max-sm:portrait:min-h-[34px] max-sm:portrait:px-2 max-sm:portrait:py-1 max-sm:portrait:text-xs max-sm:portrait:gap-1',
-  md: 'min-h-[44px] px-4 py-2 text-base max-sm:portrait:min-h-[38px] max-sm:portrait:px-2.5 max-sm:portrait:py-1.5 max-sm:portrait:text-sm max-sm:portrait:gap-1.5',
-  lg: 'min-h-[56px] px-6 py-3 text-lg max-sm:portrait:min-h-[48px] max-sm:portrait:px-4 max-sm:portrait:py-2 max-sm:portrait:text-base',
+  sm: 'min-h-[44px] px-3 py-1.5 text-sm max-sm:portrait:min-h-[34px] max-sm:portrait:px-2 max-sm:portrait:py-1 max-sm:portrait:text-[11px] max-sm:portrait:gap-1 max-lg:landscape:min-h-[32px] max-lg:landscape:px-1.5 max-lg:landscape:py-1 max-lg:landscape:text-[11px] max-lg:landscape:gap-1',
+  md: 'min-h-[44px] px-4 py-2 text-base max-sm:portrait:min-h-[38px] max-sm:portrait:px-2.5 max-sm:portrait:py-1.5 max-sm:portrait:text-xs max-sm:portrait:gap-1.5 max-lg:landscape:min-h-[36px] max-lg:landscape:px-2 max-lg:landscape:py-1 max-lg:landscape:text-xs max-lg:landscape:gap-1',
+  lg: 'min-h-[56px] px-6 py-3 text-lg max-sm:portrait:min-h-[46px] max-sm:portrait:px-3.5 max-sm:portrait:py-2 max-sm:portrait:text-sm max-lg:landscape:min-h-[44px] max-lg:landscape:px-2 max-lg:landscape:py-1.5 max-lg:landscape:text-xs',
 };
 
 export function Button({
@@ -40,7 +40,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 font-semibold select-none transition-all duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A2F]';
+    'inline-flex max-w-full items-center justify-center gap-2 rounded-xl border-2 text-center font-semibold leading-tight select-none transition-all duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A2F]';
   const motion = disabled
     ? 'opacity-55 cursor-not-allowed'
     : 'cursor-pointer hover:-translate-y-[1px] active:translate-y-[3px]';
@@ -53,7 +53,7 @@ export function Button({
       {...rest}
     >
       {icon ? <span className="inline-flex shrink-0 items-center">{icon}</span> : null}
-      {children ? <span>{children}</span> : null}
+      {children ? <span className="min-w-0 break-words">{children}</span> : null}
     </button>
   );
 }

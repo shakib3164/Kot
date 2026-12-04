@@ -58,8 +58,8 @@ export function TopHudBar() {
   }
 
   return (
-    <header className="chalkboard-surface flex flex-wrap items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs sm:px-4 sm:py-2 max-sm:portrait:flex-nowrap max-sm:portrait:gap-1 max-sm:portrait:px-2 landscape:h-full landscape:w-full landscape:flex-col landscape:flex-nowrap landscape:items-stretch landscape:justify-between landscape:overflow-y-auto landscape:p-2.5">
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 max-sm:portrait:min-w-0 max-sm:portrait:gap-1 landscape:flex-col landscape:items-start">
+    <header className="chalkboard-surface flex flex-wrap items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs sm:px-4 sm:py-2 max-sm:portrait:flex-nowrap max-sm:portrait:gap-1 max-sm:portrait:px-2 landscape:h-full landscape:w-full landscape:flex-col landscape:flex-nowrap landscape:items-stretch landscape:justify-between landscape:overflow-y-auto landscape:p-1.5 lg:landscape:p-2.5">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 max-sm:portrait:min-w-0 max-sm:portrait:gap-1 landscape:flex-col landscape:items-stretch landscape:gap-1">
         <Badge tone="chalk">{translate(lang, 'hud.round', { round: match.roundNumber })}</Badge>
         <Badge tone="neutral" icon={<Target size={13} />}>
           {translate(lang, 'hud.target', { score: match.targetScore })}

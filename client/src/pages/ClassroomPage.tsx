@@ -13,8 +13,8 @@ export function ClassroomPage() {
   const fxManager = useMemo(() => new ClassroomFxManager(), []);
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F5F0E1] p-1.5 sm:p-2 landscape:flex-row landscape:gap-2">
-      <div className="z-10 shrink-0 space-y-1.5 landscape:flex landscape:w-36 landscape:flex-col landscape:space-y-0 sm:landscape:w-44 lg:landscape:w-52">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F5F0E1] p-1.5 sm:p-2 landscape:flex-row landscape:gap-1.5">
+      <div className="z-10 shrink-0 space-y-1.5 landscape:flex landscape:w-[92px] landscape:flex-col landscape:space-y-0 sm:landscape:w-[120px] lg:landscape:w-52">
         <LandscapePromptBanner />
         <TopHudBar />
       </div>
@@ -27,7 +27,7 @@ export function ClassroomPage() {
         />
       </div>
 
-      <div className="z-10 shrink-0 landscape:flex landscape:w-40 sm:landscape:w-48 lg:landscape:w-56">
+      <div className="z-10 shrink-0 landscape:flex landscape:w-[100px] sm:landscape:w-[132px] lg:landscape:w-56">
         <ThrowControlDock />
       </div>
     </div>

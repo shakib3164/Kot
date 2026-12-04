@@ -50,7 +50,7 @@ export function ThrowControlDock() {
 
   return (
     <div
-      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#8B5A2B] bg-[#FFFDF7]/95 p-2.5 shadow-lg select-none landscape:h-full landscape:w-full landscape:flex-col landscape:flex-nowrap landscape:items-stretch landscape:justify-between landscape:gap-2.5"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#8B5A2B] bg-[#FFFDF7]/95 p-2.5 shadow-lg select-none landscape:h-full landscape:w-full landscape:flex-col landscape:flex-nowrap landscape:items-stretch landscape:justify-between landscape:gap-2 max-lg:landscape:p-1.5"
       style={{ touchAction: 'none', paddingRight: 'max(10px, env(safe-area-inset-right))' }}
       onContextMenu={(e) => e.preventDefault()}
     >
@@ -64,7 +64,7 @@ export function ThrowControlDock() {
             style={{ backgroundColor: '#2E8B57' }}
           />
         </div>
-        <div className="flex items-center justify-between text-[11px] font-semibold text-[#525B56] landscape:justify-center landscape:text-center">
+        <div className="flex items-center justify-between text-[11px] font-semibold text-[#525B56] landscape:justify-center landscape:text-center max-lg:landscape:text-[10px] max-lg:landscape:leading-tight">
           <span>{translate(lang, 'hud.releaseToCancel')}</span>
           <span className="hidden sm:inline landscape:hidden">Space</span>
         </div>
@@ -77,8 +77,8 @@ export function ThrowControlDock() {
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
-        icon={isCaught ? <AlertTriangle size={22} /> : <Send size={22} strokeWidth={2.5} />}
-        className="h-[60px] w-full shrink-0 touch-none select-none sm:w-56 landscape:h-16 landscape:w-full"
+        icon={isCaught ? <AlertTriangle size={20} /> : <Send size={20} strokeWidth={2.5} />}
+        className="h-[60px] w-full shrink-0 touch-none select-none sm:w-56 landscape:h-auto landscape:min-h-[56px] landscape:w-full max-lg:landscape:flex-col max-lg:landscape:gap-1 max-lg:landscape:py-2"
         style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
       >
         {translate(lang, isCaught ? 'hud.caughtLocked' : 'hud.holdToThrow')}

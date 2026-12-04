@@ -20,10 +20,10 @@ const TONE_CLASSES: Readonly<Record<BadgeTone, string>> = {
 export function Badge({ tone = 'neutral', icon, children, className = '' }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums ${TONE_CLASSES[tone]} ${className}`.trim()}
+      className={`inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums max-lg:landscape:px-1.5 max-lg:landscape:py-0.5 max-lg:landscape:text-[10px] ${TONE_CLASSES[tone]} ${className}`.trim()}
     >
       {icon ? <span className="inline-flex shrink-0 items-center">{icon}</span> : null}
-      <span>{children}</span>
+      <span className="min-w-0 truncate">{children}</span>
     </span>
   );
 }

@@ -52,7 +52,7 @@
     "diffNormal": "Normal",
     "diffStrict": "Strict",
     "rareItems": "Rare Items (+2 pts)",
-    "aiBots": "AI Bot Classmates (fills to 4)",
+    "aiBots": "AI Bot Classmates",
     "startMatch": "Start Class!",
     "waitingForHost": "Waiting for Host to start class..."
   },

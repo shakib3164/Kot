@@ -8,31 +8,38 @@ import {
 import { stepBots, syncBotsForRoom } from '../botBrain';
 
 describe('AI student bots', () => {
-  it('auto-fills up to 4 total participants and shrinks as humans join', () => {
+  it('adds exact selected botCount (up to 7) and caps total room seats at 8 as humans join', () => {
     const rng = createSeededRng(1);
-    const room = createRoomState('BOT1', 'h1', 'Host', 'tok1', 0, { botsEnabled: true }, rng);
+    const room = createRoomState('BOT1', 'h1', 'Host', 'tok1', 0, { botCount: 6 }, rng);
 
     syncBotsForRoom(room, 100, rng);
-    expect(room.players).toHaveLength(4);
+    expect(room.players).toHaveLength(7);
+    expect(room.players.filter((p) => p.isBot)).toHaveLength(6);
+
+    // Lowering botCount to 3 removes 3 bots; adding 3 humans -> 6 total
+    room.settings = { ...room.settings, botCount: 3 };
+    syncBotsForRoom(room, 200, rng);
     expect(room.players.filter((p) => p.isBot)).toHaveLength(3);
 
-    // Add 2 more humans -> bots shrink to 1
-    addPlayerToRoom(room, 'h2', 'Rafi', 'tok2', false, 200, rng);
+    addPlayerToRoom(room, 'h2', 'Rafi', 'tok2', false, 250, rng);
     addPlayerToRoom(room, 'h3', 'Nadia', 'tok3', false, 300, rng);
-    syncBotsForRoom(room, 300, rng);
-    expect(room.players).toHaveLength(4);
-    expect(room.players.filter((p) => p.isBot)).toHaveLength(1);
+    addPlayerToRoom(room, 'h4', 'Tanvir', 'tok4', false, 350, rng);
+    // Raising botCount to 7 with 4 humans present caps bots at 8 - 4 = 4
+    room.settings = { ...room.settings, botCount: 7 };
+    syncBotsForRoom(room, 350, rng);
+    expect(room.players).toHaveLength(8);
+    expect(room.players.filter((p) => p.isBot)).toHaveLength(4);
 
-    // Turn bots OFF -> 0 bots
-    room.settings = { ...room.settings, botsEnabled: false };
+    // Set botCount to 0 -> 0 bots
+    room.settings = { ...room.settings, botCount: 0 };
     syncBotsForRoom(room, 400, rng);
     expect(room.players.filter((p) => p.isBot)).toHaveLength(0);
-    expect(room.players).toHaveLength(3);
+    expect(room.players).toHaveLength(4);
   });
 
   it('starts charging during WRITING and cancels safely on TELEGRAPH', () => {
     const rng = createSeededRng(5);
-    const room = createRoomState('BOT2', 'h1', 'Host', 'tok1', 0, { botsEnabled: true }, rng);
+    const room = createRoomState('BOT2', 'h1', 'Host', 'tok1', 0, { botCount: 3 }, rng);
     syncBotsForRoom(room, 0, rng);
     startMatch(room, 'h1', 1000, rng);
 
@@ -61,7 +68,7 @@ describe('AI student bots', () => {
 
   it('commits greedily when charge >= 80% and rng < greedChance', () => {
     const rng = createSeededRng(9);
-    const room = createRoomState('BOT3', 'h1', 'Host', 'tok1', 0, { botsEnabled: true }, rng);
+    const room = createRoomState('BOT3', 'h1', 'Host', 'tok1', 0, { botCount: 3 }, rng);
     syncBotsForRoom(room, 0, rng);
     startMatch(room, 'h1', 1000, rng);
 

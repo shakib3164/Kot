@@ -16,7 +16,7 @@ export const roomSettingsSchema = z.object({
   targetScore: targetScoreSchema,
   rareItemsEnabled: z.boolean(),
   difficulty: teacherDifficultySchema,
-  botsEnabled: z.boolean(),
+  botCount: z.number().int().min(0).max(7),
 });
 
 export const playerNameSchema = z

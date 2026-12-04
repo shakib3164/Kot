@@ -35,7 +35,7 @@ function makeRoom(hostId: string, playerCount: number): RoomSnapshot {
       targetScore: 10,
       rareItemsEnabled: true,
       difficulty: 'normal',
-      botsEnabled: false,
+      botCount: 0,
     },
     seats: [],
     players: Array.from({ length: playerCount }, (_, idx) => ({

@@ -1,4 +1,4 @@
-import { AI_BOT_FILL_TARGET } from '@kot/shared';
+import { MAX_PLAYERS } from '@kot/shared';
 import {
   addPlayerToRoom,
   cancelCharge,
@@ -47,9 +47,8 @@ export function syncBotsForRoom(
   }
 
   const humanCount = room.players.filter((p) => !p.isBot).length;
-  const desiredBots = room.settings.botsEnabled
-    ? Math.max(0, AI_BOT_FILL_TARGET - humanCount)
-    : 0;
+  const maxBotsAllowed = Math.max(0, MAX_PLAYERS - humanCount);
+  const desiredBots = Math.min(Math.max(0, room.settings.botCount), maxBotsAllowed);
 
   const currentBots = room.players.filter((p) => p.isBot);
 

@@ -11,7 +11,7 @@ function makeRoom(phase: RoomSnapshot['phase'], hostId = 'p1'): RoomSnapshot {
     roomCode: 'KOT42',
     phase,
     hostId,
-    settings: { targetScore: 10, rareItemsEnabled: true, difficulty: 'normal', botsEnabled: false },
+    settings: { targetScore: 10, rareItemsEnabled: true, difficulty: 'normal', botCount: 0 },
     seats: [],
     players: [],
     serverNowMs: 1000,

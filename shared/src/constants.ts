@@ -4,7 +4,7 @@ export const MIN_PLAYERS = 2 as const;
 export const MAX_PLAYERS = 8 as const;
 export const MAX_SEATS_PER_ROW = 3 as const;
 export const TOTAL_ROWS = 3 as const;
-export const AI_BOT_FILL_TARGET = 4 as const;
+export const MAX_BOT_COUNT = 7 as const;
 
 export const COMMON_CHARGE_MS = 1800 as const;
 export const RARE_CHARGE_MS = 2200 as const;
@@ -105,5 +105,5 @@ export const DEFAULT_ROOM_SETTINGS = {
   targetScore: 10 as const,
   rareItemsEnabled: true,
   difficulty: 'normal' as const,
-  botsEnabled: false,
+  botCount: 0,
 };

@@ -1,10 +1,11 @@
 import {
+  MAX_PLAYERS,
   TARGET_SCORES,
   type RoomSettings,
   type TargetScore,
   type TeacherDifficulty,
 } from '@kot/shared';
-import { Bot, Gauge, Lock, Sparkles, Target } from 'lucide-react';
+import { Bot, Gauge, Lock, Minus, Plus, Sparkles, Target } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { PaperCard } from '../../components/ui/PaperCard';
@@ -28,6 +29,8 @@ export function HostSettingsCard() {
 
   const isHost = room.hostId === localId;
   const settings = room.settings;
+  const humanCount = room.players.filter((p) => !p.isBot).length;
+  const maxBots = Math.max(0, MAX_PLAYERS - humanCount);
 
   const patch = (partial: Partial<RoomSettings>) => {
     if (!isHost) return;
@@ -86,12 +89,13 @@ export function HostSettingsCard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="space-y-3">
           <Button
             size="sm"
             variant={settings.rareItemsEnabled ? 'success' : 'secondary'}
             disabled={!isHost}
             icon={<Sparkles size={16} />}
+            className="w-full"
             onClick={() => patch({ rareItemsEnabled: !settings.rareItemsEnabled })}
           >
             {`${translate(lang, 'waiting.rareItems')}: ${translate(
@@ -100,18 +104,33 @@ export function HostSettingsCard() {
             )}`}
           </Button>
 
-          <Button
-            size="sm"
-            variant={settings.botsEnabled ? 'success' : 'secondary'}
-            disabled={!isHost}
-            icon={<Bot size={16} />}
-            onClick={() => patch({ botsEnabled: !settings.botsEnabled })}
-          >
-            {`${translate(lang, 'waiting.aiBots')}: ${translate(
-              lang,
-              settings.botsEnabled ? 'common.on' : 'common.off',
-            )}`}
-          </Button>
+          <div className="flex items-center justify-between gap-2 rounded-xl border-2 border-[#8B5A2B]/40 bg-white px-3 py-2">
+            <div className="flex items-center gap-1.5 text-sm font-bold text-[#1F2421]">
+              <Bot size={16} />
+              <span>{translate(lang, 'waiting.aiBots')}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={!isHost || settings.botCount <= 0}
+                aria-label="Decrease bots"
+                onClick={() => patch({ botCount: Math.max(0, settings.botCount - 1) })}
+                icon={<Minus size={16} />}
+              />
+              <span className="w-8 text-center text-base font-extrabold tabular-nums text-[#1F2421]">
+                {settings.botCount}
+              </span>
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={!isHost || settings.botCount >= maxBots}
+                aria-label="Increase bots"
+                onClick={() => patch({ botCount: Math.min(maxBots, settings.botCount + 1) })}
+                icon={<Plus size={16} />}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </PaperCard>

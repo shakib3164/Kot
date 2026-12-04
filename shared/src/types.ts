@@ -47,7 +47,7 @@ export interface RoomSettings {
   readonly targetScore: TargetScore;
   readonly rareItemsEnabled: boolean;
   readonly difficulty: TeacherDifficulty;
-  readonly botsEnabled: boolean;
+  readonly botCount: number;
 }
 
 export interface SeatAssignment {

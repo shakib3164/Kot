@@ -142,6 +142,11 @@ export class RoomManager {
       }
     }
 
+    if (room.phase === 'WAITING' && room.players.length >= 8) {
+      const lastBot = [...room.players].reverse().find((p) => p.isBot);
+      if (lastBot) removePlayerFromRoom(room, lastBot.id, nowMs);
+    }
+
     const newToken = randomBytes(16).toString('hex');
     const res = addPlayerToRoom(room, socketId, playerName, newToken, false, nowMs);
     if (!res.ok) {

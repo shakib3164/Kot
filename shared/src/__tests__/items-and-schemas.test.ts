@@ -71,7 +71,7 @@ describe('Zod payload schemas', () => {
         targetScore: 12,
         rareItemsEnabled: true,
         difficulty: 'normal',
-        botsEnabled: false,
+        botCount: 0,
       }).success,
     ).toBe(false);
     expect(clientTimestampSchema.safeParse({ clientSentMs: -5 }).success).toBe(false);

@@ -58,18 +58,28 @@ describe('HTTP + Socket.IO server integration', () => {
     guest.emit('room:create', { playerName: '   ', lang: 'en' }, () => {});
     expect(await errPromise).toBe('INVALID_PAYLOAD');
 
-    // Create room
+    // Create room -> creator MUST receive room:state immediately
+    const hostRoomStatePromise = new Promise<{ roomCode: string }>((resolve) => {
+      host.once('room:state', resolve);
+    });
     const created = await new Promise<{ ok: boolean; roomCode?: string }>((resolve) => {
       host.emit('room:create', { playerName: 'Shakib', lang: 'en' }, resolve);
     });
     expect(created.ok).toBe(true);
     const roomCode = created.roomCode!;
+    expect((await hostRoomStatePromise).roomCode).toBe(roomCode);
 
-    // Join room
+    // Join room -> joiner MUST receive room:state immediately
+    const guestRoomStatePromise = new Promise<{ roomCode: string; players: readonly unknown[] }>(
+      (resolve) => {
+        guest.once('room:state', resolve);
+      },
+    );
     const joined = await new Promise<{ ok: boolean; sessionToken?: string }>((resolve) => {
       guest.emit('room:join', { roomCode, playerName: 'Rafi', lang: 'bn' }, resolve);
     });
     expect(joined.ok).toBe(true);
+    expect((await guestRoomStatePromise).players).toHaveLength(2);
 
     // Clock ping
     const pong = await new Promise<{ clientSentMs: number; serverNowMs: number }>((resolve) => {

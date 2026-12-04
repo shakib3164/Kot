@@ -40,8 +40,14 @@ export function attachSocketHandlers(io: KotServer, manager: RoomManager): void 
         if (typeof ack === 'function') ack({ ok: false, error: 'INVALID_PAYLOAD' });
         return;
       }
-      const created = manager.createRoom(socket.id, parsed.data.playerName, parsed.data.settings);
-      void socket.join(created.roomCode);
+      const created = manager.createRoom(
+        socket.id,
+        parsed.data.playerName,
+        parsed.data.settings,
+        (code) => {
+          void socket.join(code);
+        },
+      );
       if (typeof ack === 'function') {
         ack({ ok: true, ...created });
       }
@@ -59,13 +65,15 @@ export function attachSocketHandlers(io: KotServer, manager: RoomManager): void 
         parsed.data.roomCode,
         parsed.data.playerName,
         parsed.data.sessionToken,
+        (code) => {
+          void socket.join(code);
+        },
       );
       if (!res.ok) {
         emitError(socket, res.error);
         if (typeof ack === 'function') ack({ ok: false, error: res.error });
         return;
       }
-      void socket.join(res.roomCode);
       if (typeof ack === 'function') ack(res);
     });
 

@@ -102,6 +102,7 @@ export class RoomManager {
     socketId: string,
     playerName: string,
     settings?: Partial<RoomSettings>,
+    onJoinedRoom?: (roomCode: string) => void,
   ): { roomCode: string; playerId: string; sessionToken: string; serverNowMs: number } {
     const nowMs = this.nowFn();
     const roomCode = this.generateRoomCode();
@@ -110,6 +111,7 @@ export class RoomManager {
     this.botController.syncBotsForRoom(room, nowMs);
     this.rooms.set(roomCode, room);
     this.socketBindings.set(socketId, { roomCode, playerId: socketId });
+    onJoinedRoom?.(roomCode);
     this.broadcaster.onRoomState(roomCode, toRoomSnapshot(room, nowMs));
     return { roomCode, playerId: socketId, sessionToken, serverNowMs: nowMs };
   }
@@ -119,6 +121,7 @@ export class RoomManager {
     roomCode: string,
     playerName: string,
     sessionToken?: string,
+    onJoinedRoom?: (roomCode: string) => void,
   ):
     | { ok: true; roomCode: string; playerId: string; sessionToken: string; serverNowMs: number }
     | { ok: false; error: 'ROOM_NOT_FOUND' | 'ROOM_FULL' | 'MATCH_ALREADY_STARTED' } {
@@ -131,6 +134,7 @@ export class RoomManager {
       if (restored) {
         this.emptySinceMs.delete(roomCode);
         this.socketBindings.set(socketId, { roomCode, playerId: socketId });
+        onJoinedRoom?.(roomCode);
         this.broadcaster.onRoomState(roomCode, toRoomSnapshot(room, nowMs));
         const matchSnap = toMatchSnapshot(room, nowMs);
         if (matchSnap) this.broadcaster.onMatchSnapshot(roomCode, matchSnap);
@@ -147,6 +151,7 @@ export class RoomManager {
     this.emptySinceMs.delete(roomCode);
     this.botController.syncBotsForRoom(room, nowMs);
     this.socketBindings.set(socketId, { roomCode, playerId: socketId });
+    onJoinedRoom?.(roomCode);
     this.broadcaster.onRoomState(roomCode, toRoomSnapshot(room, nowMs));
     return { ok: true, roomCode, playerId: socketId, sessionToken: newToken, serverNowMs: nowMs };
   }

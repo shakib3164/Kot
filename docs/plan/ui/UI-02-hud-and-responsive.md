@@ -6,7 +6,7 @@
 - **Domain:** `ui`
 - **Depends:** `FND-02`, `FND-03`, `ENG-02`, `GFX-02`, `AUD-01`
 - **Requires Decisions:** `PD-04`, `PD-05`
-- **Status:** `[ ]`
+- **Status:** `[~]`
 
 ---
 

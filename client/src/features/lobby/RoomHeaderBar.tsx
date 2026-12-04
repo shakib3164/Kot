@@ -32,12 +32,12 @@ export function RoomHeaderBar() {
   const inviteUrl = `${window.location.origin}/?room=${room.roomCode}`;
 
   return (
-    <header className="chalkboard-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#F4D35E]">
+    <header className="chalkboard-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 max-sm:portrait:gap-2 max-sm:portrait:px-3 max-sm:portrait:py-2.5">
+      <div className="flex flex-wrap items-center gap-2 max-sm:portrait:w-full max-sm:portrait:flex-nowrap max-sm:portrait:justify-between max-sm:portrait:gap-1">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#F4D35E] max-sm:portrait:hidden">
           {translate(lang, 'waiting.roomCode')}
         </span>
-        <Badge tone="yellow" className="px-3 py-1.5 text-base tracking-widest">
+        <Badge tone="yellow" className="px-3 py-1.5 text-base tracking-widest max-sm:portrait:px-2 max-sm:portrait:py-1 max-sm:portrait:text-sm">
           {room.roomCode}
         </Badge>
         <Button
@@ -58,7 +58,7 @@ export function RoomHeaderBar() {
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 max-sm:portrait:w-full max-sm:portrait:flex-nowrap max-sm:portrait:justify-between max-sm:portrait:gap-1">
         <LanguageToggle lang={lang} onToggle={toggleLang} compact />
         <MuteToggle lang={lang} muted={audioMuted} onToggle={toggleAudioMuted} compact />
         <Button

@@ -6,7 +6,7 @@
 - **Domain:** `foundation`
 - **Depends:** `FND-01`
 - **Requires Decisions:** `PD-01`, `PD-02`, `PD-03`, `PD-04`
-- **Status:** `[ ]`
+- **Status:** `[x]`
 
 ---
 
@@ -32,12 +32,12 @@ Implement `@kot/shared` containing all authoritative game constants, backbencher
 
 ## 3. Subtasks
 
-- [ ] Define core constants (`MIN_PLAYERS = 2`, `MAX_PLAYERS = 8`, `COMMON_CHARGE_MS = 1800`, `RARE_CHARGE_MS = 2200`, `FOLLOW_THROUGH_MS = 300`, `WATCHING_GRACE_MS = 150`, `CATCH_PENALTY_POINTS = 2`, `RAGE_THRESHOLD_RATIO = 0.7`, `ROUND_END_AUTO_MS = 5000`, difficulty presets).
-- [ ] Implement `shared/src/items.ts` with all 9 Common (`+1 pt`, `1.8s`, 80% pool weight) and 8 Rare (`+2 pts`, `2.2s`, 20% pool weight) items and deterministic weighted item picker helper.
-- [ ] Implement `shared/src/seating.ts` computing pure backbencher fill order (`Row 3 -> Row 2 -> Row 1`, max 3 per row) and normalized horizontal bench spacing (`[0.5]`, `[1/3, 2/3]`, `[1/6, 1/2, 5/6]`).
-- [ ] Define `RoomSnapshot`, `MatchSnapshot`, `RoundSummaryPayload`, `MatchSummaryPayload`, `ClientToServerEvents`, and `ServerToClientEvents` in `types.ts` and `events.ts` matching `docs/NETWORK_PROTOCOL.md` 1-for-1.
-- [ ] Implement strict `zod` schemas in `shared/src/schemas.ts` for every `ClientToServerEvents` payload (player name trimming/length, room code normalization, host settings enums).
-- [ ] Write comprehensive Vitest unit tests for seating layouts (`1..8` players), item pool weights (Rare ON vs. OFF), and Zod boundary validation.
+- [x] Define core constants (`MIN_PLAYERS = 2`, `MAX_PLAYERS = 8`, `COMMON_CHARGE_MS = 1800`, `RARE_CHARGE_MS = 2200`, `FOLLOW_THROUGH_MS = 300`, `WATCHING_GRACE_MS = 150`, `CATCH_PENALTY_POINTS = 2`, `RAGE_THRESHOLD_RATIO = 0.7`, `ROUND_END_AUTO_MS = 5000`, difficulty presets).
+- [x] Implement `shared/src/items.ts` with all 9 Common (`+1 pt`, `1.8s`, 80% pool weight) and 8 Rare (`+2 pts`, `2.2s`, 20% pool weight) items and deterministic weighted item picker helper.
+- [x] Implement `shared/src/seating.ts` computing pure backbencher fill order (`Row 3 -> Row 2 -> Row 1`, max 3 per row) and normalized horizontal bench spacing (`[0.5]`, `[1/3, 2/3]`, `[1/6, 1/2, 5/6]`).
+- [x] Define `RoomSnapshot`, `MatchSnapshot`, `RoundSummaryPayload`, `MatchSummaryPayload`, `ClientToServerEvents`, and `ServerToClientEvents` in `types.ts` and `events.ts` matching `docs/NETWORK_PROTOCOL.md` 1-for-1.
+- [x] Implement strict `zod` schemas in `shared/src/schemas.ts` for every `ClientToServerEvents` payload (player name trimming/length, room code normalization, host settings enums).
+- [x] Write comprehensive Vitest unit tests for seating layouts (`1..8` players), item pool weights (Rare ON vs. OFF), and Zod boundary validation.
 
 ---
 

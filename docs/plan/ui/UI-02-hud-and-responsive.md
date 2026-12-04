@@ -6,7 +6,7 @@
 - **Domain:** `ui`
 - **Depends:** `FND-02`, `FND-03`, `ENG-02`, `GFX-02`, `AUD-01`
 - **Requires Decisions:** `PD-04`, `PD-05`
-- **Status:** `[ ]`
+- **Status:** `[x]`
 
 ---
 
@@ -32,12 +32,12 @@ Build the live gameplay HUD and responsive input controls (`client/src/features/
 
 ## 3. Subtasks
 
-- [ ] Implement `useThrowInput.ts` unifying `Space` (`keydown` ignoring key-repeat / `keyup`), pointer/touch hold (`pointerdown`, `pointerup`, `pointercancel`), and safety cancel on `window.blur` / `visibilitychange` so stuck charges can never occur.
-- [ ] Build `NextItemCard.tsx` displaying a crisp vector icon of `nextItemId`, localized `en`/`bn` name, Common (`+1 pt`, `1.8s`) vs. Rare (`+2 pts`, `2.2s`) badge, and scolded lock state when `CAUGHT`.
-- [ ] Build `ThrowControlDock.tsx` with a 60fps `rAF`-driven charge progress meter (using clock-synced timestamps per `PD-04`) and oversized tactile Throw button (`touch-action: none`, `select-none`, context-menu suppressed, zero emojis).
-- [ ] Build `TopHudBar.tsx` (round counter, target score, live teacher state + **Rage Mode** `Flame` badge, compact standings, Mute, `EN/BN`, How to Play, Leave) and `LandscapePromptBanner.tsx` adapting cleanly across desktop, mobile landscape (thumb-zone Throw dock), and narrow portrait phones (`docs/screens/classroom-stage.md`).
-- [ ] Implement `useClassroomAudioSync.ts` bridging live room events (`WRITING` chalk loop, `TELEGRAPH` stop, charge hum, launch, item impacts, catches) to `client/src/audio/` and compose everything inside thin `ClassroomPage.tsx`.
-- [ ] Write Vitest tests covering hold-to-charge, early release cancel, `window.blur` safety cancel, key-repeat immunity, and caught-state button lock.
+- [x] Implement `useThrowInput.ts` unifying `Space` (`keydown` ignoring key-repeat / `keyup`), pointer/touch hold (`pointerdown`, `pointerup`, `pointercancel`), and safety cancel on `window.blur` / `visibilitychange` so stuck charges can never occur.
+- [x] Build `NextItemCard.tsx` displaying a crisp vector icon of `nextItemId`, localized `en`/`bn` name, Common (`+1 pt`, `1.8s`) vs. Rare (`+2 pts`, `2.2s`) badge, and scolded lock state when `CAUGHT`.
+- [x] Build `ThrowControlDock.tsx` with a 60fps `rAF`-driven charge progress meter (using clock-synced timestamps per `PD-04`) and oversized tactile Throw button (`touch-action: none`, `select-none`, context-menu suppressed, zero emojis).
+- [x] Build `TopHudBar.tsx` (round counter, target score, live teacher state + **Rage Mode** `Flame` badge, compact standings, Mute, `EN/BN`, How to Play, Leave) and `LandscapePromptBanner.tsx` adapting cleanly across desktop, mobile landscape (thumb-zone Throw dock), and narrow portrait phones (`docs/screens/classroom-stage.md`).
+- [x] Implement `useClassroomAudioSync.ts` bridging live room events (`WRITING` chalk loop, `TELEGRAPH` stop, charge hum, launch, item impacts, catches) to `client/src/audio/` and compose everything inside thin `ClassroomPage.tsx`.
+- [x] Write Vitest tests covering hold-to-charge, early release cancel, `window.blur` safety cancel, key-repeat immunity, and caught-state button lock.
 
 ---
 

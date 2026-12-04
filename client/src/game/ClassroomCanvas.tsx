@@ -1,0 +1,140 @@
+import type { BenchRow } from '@kot/shared';
+import { useEffect, useRef } from 'react';
+import { useGameStore } from '../stores/gameStore';
+import { drawStudentDeskProps, drawStudentRig } from './rigs/drawStudentRig';
+import { drawTeacherRig } from './rigs/drawTeacherRig';
+import { drawBenchBack, drawBenchFront } from './stage/drawBenches';
+import { drawChalkboard } from './stage/drawChalkboard';
+import { drawClassroomBg } from './stage/drawClassroomBg';
+import {
+  computeViewportTransform,
+  projectSeatToStage,
+  type ViewportTransform,
+} from './viewport';
+
+export interface ClassroomCanvasProps {
+  onRenderOverlay?: (
+    ctx: CanvasRenderingContext2D,
+    animTimeMs: number,
+    serverNowMs: number,
+  ) => void;
+}
+
+const ROWS: readonly BenchRow[] = [1, 2, 3];
+
+export function ClassroomCanvas({ onRenderOverlay }: ClassroomCanvasProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const overlayRef = useRef(onRenderOverlay);
+  overlayRef.current = onRenderOverlay;
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const canvas = canvasRef.current;
+    if (!container || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let transform: ViewportTransform = computeViewportTransform(
+      container.clientWidth,
+      container.clientHeight,
+      window.devicePixelRatio,
+    );
+
+    const applySize = () => {
+      transform = computeViewportTransform(
+        container.clientWidth,
+        container.clientHeight,
+        window.devicePixelRatio,
+      );
+      canvas.width = transform.backingWidth;
+      canvas.height = transform.backingHeight;
+    };
+
+    applySize();
+    const observer = new ResizeObserver(applySize);
+    observer.observe(container);
+
+    let rafId = 0;
+
+    const renderFrame = (animTimeMs: number) => {
+      const state = useGameStore.getState();
+      const serverNowMs = state.getEstimatedServerNowMs();
+      const match = state.match;
+      const teacherState = match?.teacher.state ?? 'WRITING';
+      const rageActive = match?.rageActive ?? false;
+      const players = match?.players ?? state.room?.players ?? [];
+      const hitUntilMs =
+        state.lastImpact && serverNowMs - state.lastImpact.serverNowMs < 350
+          ? animTimeMs + 50
+          : 0;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = '#F5F0E1';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.setTransform(
+        transform.dpr * transform.scale,
+        0,
+        0,
+        transform.dpr * transform.scale,
+        transform.dpr * transform.offsetX,
+        transform.dpr * transform.offsetY,
+      );
+
+      drawClassroomBg(ctx, rageActive);
+      drawChalkboard(ctx, teacherState, rageActive, animTimeMs);
+      drawTeacherRig(ctx, {
+        state: teacherState,
+        rageActive,
+        animTimeMs,
+        hitUntilMs,
+      });
+
+      for (const row of ROWS) {
+        const rowPlayers = players.filter((p) => p.row === row);
+        drawBenchBack(ctx, row);
+        for (const p of rowPlayers) {
+          const pos = projectSeatToStage(row, p.xNorm);
+          drawStudentRig(ctx, {
+            player: p,
+            x: pos.x,
+            y: pos.y,
+            scale: pos.scale,
+            isLocal: p.id === state.playerId,
+            serverNowMs,
+            animTimeMs,
+          });
+        }
+        drawBenchFront(ctx, row);
+        for (const p of rowPlayers) {
+          const pos = projectSeatToStage(row, p.xNorm);
+          drawStudentDeskProps(ctx, p, pos.x, pos.y, pos.scale, p.id === state.playerId);
+        }
+      }
+
+      if (overlayRef.current) {
+        overlayRef.current(ctx, animTimeMs, serverNowMs);
+      }
+
+      rafId = window.requestAnimationFrame(renderFrame);
+    };
+
+    rafId = window.requestAnimationFrame(renderFrame);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative h-full w-full overflow-hidden bg-[#F5F0E1] select-none"
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <canvas ref={canvasRef} className="block h-full w-full" />
+    </div>
+  );
+}

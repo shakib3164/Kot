@@ -78,12 +78,36 @@ export function getSocket(): KotSocket {
   });
 
   socket.on('connect', () => {
-    useGameStore.getState().setConnectionState(true, false);
+    const store = useGameStore.getState();
+    store.setConnectionState(true, false);
     sendClockPing(socket);
     if (pingTimer) {
       clearInterval(pingTimer);
     }
     pingTimer = setInterval(() => sendClockPing(socket), CLOCK_PING_INTERVAL_MS);
+
+    // If reconnecting while in a room, re-bind new socket.id via sessionToken or reset if room expired
+    if (store.room && store.sessionToken) {
+      const savedName = store.room.players.find((p) => p.id === store.playerId)?.name ?? 'Student';
+      socket.emit(
+        'room:join',
+        {
+          roomCode: store.room.roomCode,
+          playerName: savedName,
+          lang: 'en',
+          sessionToken: store.sessionToken,
+        },
+        (ack) => {
+          if (ack.ok && ack.playerId && ack.sessionToken) {
+            useGameStore.getState().setIdentity(ack.playerId, ack.sessionToken);
+            saveSession(ack.roomCode, ack.sessionToken);
+          } else {
+            clearSession();
+            useGameStore.getState().resetRoomState();
+          }
+        },
+      );
+    }
   });
 
   socket.on('disconnect', () => {

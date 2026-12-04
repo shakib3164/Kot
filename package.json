@@ -12,7 +12,7 @@
     "dev": "concurrently -n shared,server,client -c cyan,green,yellow \"npm run dev -w @kot/shared\" \"npm run dev -w @kot/server\" \"npm run dev -w @kot/client\"",
     "build": "npm run build -w @kot/shared && npm run build -w @kot/client && npm run build -w @kot/server",
     "start": "NODE_ENV=production node server/dist/index.js",
-    "typecheck": "npm run typecheck -w @kot/shared && npm run typecheck -w @kot/client && npm run typecheck -w @kot/server",
+    "typecheck": "npm run build -w @kot/shared && npm run typecheck -w @kot/client && npm run typecheck -w @kot/server",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run",
     "check:docs": "node scripts/check-docs.mjs",

@@ -76,8 +76,8 @@ describe('UI-03 RoundEndModal & MatchSummaryModal', () => {
 
     const { rerender } = render(<RoundEndModal />);
     expect(screen.getByText('Round 3 Complete')).toBeDefined();
-    expect(screen.getByText('Rafi (-1 -> 2)')).toBeDefined();
-    expect(screen.getByText('Nadia (-0 -> 0)')).toBeDefined();
+    expect(screen.queryByText('Caught & Scolded (-1 pt)')).toBeNull();
+    expect(screen.queryByText('Throws Landed')).toBeNull();
     expect(screen.queryByText('Live Standings')).toBeNull();
     expect(screen.getByText('You gained +2 pts!')).toBeDefined();
     expect(screen.getByText('Total: 6 pts')).toBeDefined();

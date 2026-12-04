@@ -1,4 +1,4 @@
-import { AlertTriangle, Clock, FastForward, Flame, Minus, ShieldCheck, TrendingDown, TrendingUp } from 'lucide-react';
+import { Clock, FastForward, Flame, Minus, TrendingDown, TrendingUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { classroomAudio } from '../../audio';
 import { Badge } from '../../components/ui/Badge';
@@ -84,59 +84,21 @@ export function RoundEndModal() {
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-4 text-sm text-[#1F2421]">
-        {summary.caughtPlayers.length > 0 ? (
-          <div className="rounded-xl border-2 border-[#D64545] bg-[#D64545]/10 p-3">
-            <div className="mb-1.5 flex items-center gap-1.5 font-bold text-[#982929]">
-              <AlertTriangle size={16} />
-              <span>{translate(lang, 'roundEnd.caughtHeader')}</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {summary.caughtPlayers.map((c) => (
-                <Badge key={c.playerId} tone="red">
-                  {`${c.playerName} (-${c.penaltyApplied} -> ${c.newScore})`}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2 rounded-xl border-2 border-[#2E8B57] bg-[#2E8B57]/10 p-3 font-bold text-[#1D5E3A]">
-            <ShieldCheck size={18} />
-            <span>{translate(lang, 'roundEnd.noCatches')}</span>
-          </div>
-        )}
-
         <div>
-          <div className="mb-1.5 font-bold text-[#1E3A2F]">
-            {translate(lang, 'roundEnd.throwsHeader')}
-          </div>
-          {summary.throwsLanded.length === 0 ? (
-            <p className="text-xs text-[#525B56]">{translate(lang, 'roundEnd.noThrows')}</p>
-          ) : (
-            <div className="flex flex-wrap gap-1.5">
-              {summary.throwsLanded.map((t, idx) => (
-                <Badge key={`${t.playerId}-${idx}`} tone={t.tier === 'rare' ? 'yellow' : 'green'}>
-                  {`${t.playerName}: ${translate(lang, `items.${t.itemId}`)} (+${t.pointsAwarded})`}
-                </Badge>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div>
-          <div className="mb-1.5 font-bold text-[#1E3A2F]">
+          <div className="mb-2 font-bold text-[#1E3A2F]">
             {translate(lang, 'roundEnd.yourUpdateHeader')}
           </div>
           <div
             data-testid="round-end-player-update"
-            className={`flex items-center justify-between gap-3 rounded-xl border-2 px-3.5 py-2.5 ${deltaStyle.cardClass}`}
+            className={`flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3.5 ${deltaStyle.cardClass}`}
           >
-            <div className="flex items-center gap-2 font-bold">
-              <DeltaIcon size={18} />
+            <div className="flex items-center gap-2.5 text-base font-bold">
+              <DeltaIcon size={20} />
               <span>{deltaStyle.statusText}</span>
             </div>
-            <div className="flex items-center gap-2 tabular-nums">
+            <div className="flex items-center gap-2.5 tabular-nums">
               <Badge tone={deltaStyle.badgeTone}>{deltaStyle.badgeLabel}</Badge>
-              <span className="font-extrabold text-[#1F2421]">
+              <span className="text-base font-extrabold text-[#1F2421]">
                 {translate(lang, 'roundEnd.totalScore', { score: currentScore, unit })}
               </span>
             </div>

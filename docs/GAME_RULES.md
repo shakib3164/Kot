@@ -107,11 +107,11 @@ During `WATCHING` at any server tick $t \ge T_{\text{watch}} + 150\text{ms}$, **
 is immediately **Caught**:
 - **Multiple Catches Allowed:** Zero, one, or multiple students can be caught in the same `WATCHING` window (either simultaneously at $T_{\text{watch}} + 150\text{ms}$ or later during `WATCHING` if someone presses Throw while the teacher is staring at them).
 - **Point Penalty & Floor Clamping:**
-  $$\text{score}_{\text{new}} = \max(0,\; \text{score}_{\text{old}} - 2)$$
+  $$\text{score}_{\text{new}} = \max(0,\; \text{score}_{\text{old}} - 1)$$
   Scores **never** drop below `0`.
 - **Projectile Resolution on Catch:**
   - Caught while `CHARGING`: Charge aborts; no projectile launches; `nextItemId` stays unchanged for next round.
-  - Caught inside `0.3s` `THROWING` follow-through: The panicked release goes wide (visual miss/deflect) and awards `0` points while applying the `-2` catch penalty.
+  - Caught inside `0.3s` `THROWING` follow-through: The panicked release goes wide (visual miss/deflect) and awards `0` points while applying the `-1` catch penalty.
   - **Airborne Past Follow-Through ($\text{followThroughEndsAtMs} \le T_{\text{watch}} + 150\text{ms}$):** The thrower is already safely back in `IDLE` writing innocently in their notebook! They are **not** caught, and their airborne object hits the teacher and awards full points.
 
 ---

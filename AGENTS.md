@@ -58,7 +58,7 @@ Every implementation chunk (`FND-01` through `REL-01`) must follow this exact li
 - **Always-Available Throw Input:** Players may hold Throw (`Space`, mouse hold, or touch hold) at **any** time—even during `WATCHING`. Holding charges `0% -> 100%`; releasing early immediately cancels to `0%` without rerolling `nextItemId`.
 - **Item Tiers:** Common (`+1 pt`, `1.8s` charge, ~80% weight) vs. Rare (`+2 pts`, `2.2s` charge, ~20% weight, host-toggleable).
 - **Authoritative Teacher Loop:** `WRITING` (`2.5s–10.0s`) -> `TELEGRAPH` (`0.45s–0.65s`, ~20% chance of `0.4s` `FAKEOUT` returning to `WRITING`) -> `WATCHING` (`2.5s–4.0s` with **`150ms` server latency grace buffer**) -> `ROUND_END` (`5s` summary popup or Host skip) -> `MATCH_END` at Target Score (`5 / 10 / 15 / 20`, default `10`).
-- **Multi-Catch & Floor Clamping:** Multiple players can be caught in one round (`-2 pts` each, clamped at `0`, standing in *kan dhora* scolded pose). Objects already airborne past the `0.3s` follow-through land safely for points.
+- **Multi-Catch & Floor Clamping:** Multiple players can be caught in one round (`-1 pt` each, clamped at `0`, standing in *kan dhora* scolded pose). Objects already airborne past the `0.3s` follow-through land safely for points.
 - **Rage Mode:** Triggers once any player reaches `>= 70%` of Target Score (`0.35s` telegraph, `2.2s–6.5s` safe window, `30%` fake-out rate, angry red teacher visuals).
 - **Live Bilingual UI (`en` / `bn`):** Instant toggle between English and Bangla across Lobby, Tutorial, How to Play, HUD, item labels, and teacher speech bubbles.
 

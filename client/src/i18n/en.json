@@ -67,7 +67,7 @@
     "card3Title": "Watch & Listen for the Teacher",
     "card3Body": "While the teacher writes on the chalkboard, you are safe. The moment the chalk stops scribbling, the teacher is about to turn and scan for 2.5s–4s—watch out for quick shoulder fake-outs!",
     "card4Title": "Don't Get Caught (Kot!)",
-    "card4Body": "Caught charging or mid-follow-through? You lose -2 points (never below 0) and stand holding your ears! Airborne throws past follow-through still land safely. First to Target Score wins!"
+    "card4Body": "Caught charging or mid-follow-through? You lose -1 point (never below 0) and stand holding your ears! Airborne throws past follow-through still land safely. First to Target Score wins!"
   },
   "help": {
     "title": "How to Play Kot!",
@@ -100,14 +100,14 @@
     "fakeout1": "Who whispered back there?!",
     "fakeout2": "I heard paper rustling...",
     "scold1": "Stand up and hold your ears!",
-    "scold2": "Caught red-handed! Minus 2!"
+    "scold2": "Caught red-handed! Minus 1!"
   },
   "roundEnd": {
     "title": "Round {round} Complete",
     "nextIn": "Next round in {sec}s...",
     "nextRoundNow": "Next Round Now",
     "noCatches": "Nobody got caught this round!",
-    "caughtHeader": "Caught & Scolded (-2 pts)",
+    "caughtHeader": "Caught & Scolded (-1 pt)",
     "throwsHeader": "Throws Landed",
     "noThrows": "No items landed this round.",
     "standingsHeader": "Live Standings"

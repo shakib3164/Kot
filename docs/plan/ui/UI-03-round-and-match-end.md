@@ -6,7 +6,7 @@
 - **Domain:** `ui`
 - **Depends:** `UI-01`, `UI-02`
 - **Requires Decisions:** `PD-02`
-- **Status:** `[~]`
+- **Status:** `[x]`
 
 ---
 
@@ -29,10 +29,10 @@ Implement the **Round End Summary Popup** (`RoundEndModal.tsx`), the **Match Sum
 
 ## 3. Subtasks
 
-- [ ] Build `RoundEndModal.tsx` (`docs/screens/round-end-popup.md`) displaying landed throws & item counts, caught/scolded callout (`-1 pt` with `0` floor badge), live standings progress toward Target Score, `5.0s -> 0.0s` auto-advance countdown, and Host **Next Round** immediate skip button (`PD-02`).
-- [ ] Build `PodiumDisplay.tsx` and `MatchSummaryModal.tsx` (`docs/screens/match-summary.md`) displaying the 3-step wooden desk podium, classroom superlative awards (`Top Backbencher`, `Most Scolded`, `Heavy Artillery` / `Sharpshooter`) with Lucide icons, full final standings, and Host **Play Again** (`match:playAgain`) + **Leave Room** buttons.
-- [ ] Wire `client/src/App.tsx` connecting `LandingPage`, `WaitingRoomPage`, `ClassroomPage`, global `TutorialModal` / `HowToPlayModal`, `RoundEndModal`, and `MatchSummaryModal` with smooth transitions and sound triggers (`playRoundEnd`, `playMatchWin`).
-- [ ] Write Vitest component/integration tests verifying multi-player caught display in Round End, Host `Next Round` & `Play Again` permissions, and `en`/`bn` award localization.
+- [x] Build `RoundEndModal.tsx` (`docs/screens/round-end-popup.md`) displaying landed throws & item counts, caught/scolded callout (`-1 pt` with `0` floor badge), live standings progress toward Target Score, `5.0s -> 0.0s` auto-advance countdown, and Host **Next Round** immediate skip button (`PD-02`).
+- [x] Build `PodiumDisplay.tsx` and `MatchSummaryModal.tsx` (`docs/screens/match-summary.md`) displaying the 3-step wooden desk podium, classroom superlative awards (`Top Backbencher`, `Most Scolded`, `Heavy Artillery` / `Sharpshooter`) with Lucide icons, full final standings, and Host **Play Again** (`match:playAgain`) + **Leave Room** buttons.
+- [x] Wire `client/src/App.tsx` connecting `LandingPage`, `WaitingRoomPage`, `ClassroomPage`, global `TutorialModal` / `HowToPlayModal`, `RoundEndModal`, and `MatchSummaryModal` with smooth transitions and sound triggers (`playRoundEnd`, `playMatchWin`).
+- [x] Write Vitest component/integration tests verifying multi-player caught display in Round End, Host `Next Round` & `Play Again` permissions, and `en`/`bn` award localization.
 
 ---
 

@@ -65,7 +65,7 @@ export function MatchSummaryModal() {
                   </div>
                   <div className="min-w-0">
                     <div className="truncate text-xs font-bold text-[#525B56]">
-                      {translate(lang, a.key)}
+                      {translate(lang, a.key.replace(/^award\./, 'awards.'))}
                     </div>
                     <div className="truncate text-sm font-extrabold">{a.playerName}</div>
                   </div>

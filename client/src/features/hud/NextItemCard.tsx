@@ -25,7 +25,7 @@ export function NextItemCard({ itemId, isCaught }: NextItemCardProps) {
   }, [itemId]);
 
   return (
-    <div className="notebook-paper flex h-[72px] w-full shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 sm:w-64">
+    <div className="notebook-paper flex h-[72px] w-full shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 sm:w-64 landscape:h-auto landscape:w-full">
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#8B5A2B]/40 bg-[#F5F0E1]">
         <canvas ref={canvasRef} width={48} height={48} className="h-12 w-12" />
       </div>

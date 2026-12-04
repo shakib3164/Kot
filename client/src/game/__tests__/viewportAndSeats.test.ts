@@ -22,16 +22,16 @@ describe('1080p viewport & seat projection', () => {
     expect(vp.offsetY).toBe(0);
   });
 
-  it('letterboxes cleanly on mobile landscape and narrow portrait without clipping', () => {
+  it('fits 16:9 on landscape and scales to cover entire playing field on portrait', () => {
     const landscape = computeViewportTransform(844, 390, 2);
     expect(landscape.scale).toBeCloseTo(390 / 1080);
     expect(landscape.offsetX).toBeGreaterThan(0);
     expect(landscape.offsetY).toBeCloseTo(0);
 
     const portrait = computeViewportTransform(375, 667, 2);
-    expect(portrait.scale).toBeCloseTo(375 / 1920);
-    expect(portrait.offsetX).toBeCloseTo(0);
-    expect(portrait.offsetY).toBeGreaterThan(0);
+    expect(portrait.scale).toBeCloseTo(667 / 1080);
+    expect(portrait.offsetX).toBeLessThan(0);
+    expect(portrait.offsetY).toBeCloseTo(0);
   });
 
   it('projects 8 backbencher seats from Row 3 forward with increasing depth scale', () => {

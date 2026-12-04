@@ -43,7 +43,10 @@ export function computeViewportTransform(
   const safeW = Math.max(1, cssWidth);
   const safeH = Math.max(1, cssHeight);
   const dpr = Math.min(Math.max(devicePixelRatio || 1, 1), MAX_CANVAS_DPR);
-  const scale = Math.min(safeW / STAGE_WIDTH, safeH / STAGE_HEIGHT);
+  const isPortrait = safeH > safeW;
+  const scale = isPortrait
+    ? Math.max(safeW / STAGE_WIDTH, safeH / STAGE_HEIGHT)
+    : Math.min(safeW / STAGE_WIDTH, safeH / STAGE_HEIGHT);
   const offsetX = (safeW - STAGE_WIDTH * scale) / 2;
   const offsetY = (safeH - STAGE_HEIGHT * scale) / 2;
 

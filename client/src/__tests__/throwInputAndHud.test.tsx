@@ -87,7 +87,13 @@ describe('UI-02 Throw Input & HUD', () => {
     expect(btn.disabled).toBe(true);
   });
 
-  it('displays Round, Goal, Teacher state, and Rage Mode badge in TopHudBar', () => {
+  it('displays Round, Goal, Teacher state, Rage Mode badge, and Fullscreen toggle in TopHudBar', () => {
+    const requestFsSpy = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(document.documentElement, 'requestFullscreen', {
+      configurable: true,
+      value: requestFsSpy,
+    });
+
     useGameStore.getState().setMatch(makeMatch('IDLE', true));
     render(<TopHudBar />);
 
@@ -95,5 +101,8 @@ describe('UI-02 Throw Input & HUD', () => {
     expect(screen.getByText('Goal: 10')).toBeDefined();
     expect(screen.getByText('WRITING (SAFE)')).toBeDefined();
     expect(screen.getByText('RAGE MODE')).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Enter Fullscreen' }));
+    expect(requestFsSpy).toHaveBeenCalledTimes(1);
   });
 });

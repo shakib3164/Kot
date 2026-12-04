@@ -1,5 +1,6 @@
 import type { TeacherState } from '@kot/shared';
-import { CircleHelp, Flame, LogOut, Target } from 'lucide-react';
+import { CircleHelp, Flame, LogOut, Maximize2, Minimize2, Target } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Badge, type BadgeTone } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { LanguageToggle } from '../../components/ui/LanguageToggle';
@@ -27,6 +28,24 @@ export function TopHudBar() {
 
   const match = useGameStore((s) => s.match);
   const localId = useGameStore((s) => s.playerId);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const syncFs = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    syncFs();
+    document.addEventListener('fullscreenchange', syncFs);
+    return () => document.removeEventListener('fullscreenchange', syncFs);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.().catch(() => {});
+      return;
+    }
+    void document.documentElement.requestFullscreen?.().catch(() => {});
+  };
 
   if (!match) return null;
 
@@ -39,8 +58,8 @@ export function TopHudBar() {
   }
 
   return (
-    <header className="chalkboard-surface flex flex-wrap items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs sm:px-4 sm:py-2">
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+    <header className="chalkboard-surface flex flex-wrap items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs sm:px-4 sm:py-2 landscape:h-full landscape:w-full landscape:flex-col landscape:flex-nowrap landscape:items-stretch landscape:justify-between landscape:overflow-y-auto landscape:p-2.5">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 landscape:flex-col landscape:items-start">
         <Badge tone="chalk">{translate(lang, 'hud.round', { round: match.roundNumber })}</Badge>
         <Badge tone="neutral" icon={<Target size={13} />}>
           {translate(lang, 'hud.target', { score: match.targetScore })}
@@ -53,17 +72,24 @@ export function TopHudBar() {
         ) : null}
       </div>
 
-      <div className="hidden items-center gap-1.5 md:flex">
+      <div className="hidden items-center gap-1.5 md:flex landscape:flex landscape:flex-col landscape:items-stretch">
         {topChips.map((p) => (
-          <Badge key={p.id} tone={p.id === localId ? 'yellow' : 'neutral'}>
+          <Badge key={p.id} tone={p.id === localId ? 'yellow' : 'neutral'} className="landscape:justify-between">
             {`${p.name}: ${p.score}`}
           </Badge>
         ))}
       </div>
 
-      <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-1.5">
         <LanguageToggle lang={lang} onToggle={toggleLang} compact />
         <MuteToggle lang={lang} muted={audioMuted} onToggle={toggleAudioMuted} compact />
+        <Button
+          size="sm"
+          variant="secondary"
+          aria-label={translate(lang, isFullscreen ? 'hud.exitFullscreen' : 'hud.enterFullscreen')}
+          onClick={toggleFullscreen}
+          icon={isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+        />
         <Button
           size="sm"
           variant="secondary"

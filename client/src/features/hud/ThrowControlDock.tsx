@@ -50,13 +50,13 @@ export function ThrowControlDock() {
 
   return (
     <div
-      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#8B5A2B] bg-[#FFFDF7]/95 p-2.5 shadow-lg select-none"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#8B5A2B] bg-[#FFFDF7]/95 p-2.5 shadow-lg select-none landscape:h-full landscape:w-full landscape:flex-col landscape:flex-nowrap landscape:items-stretch landscape:justify-between landscape:gap-2.5"
       style={{ touchAction: 'none', paddingRight: 'max(10px, env(safe-area-inset-right))' }}
       onContextMenu={(e) => e.preventDefault()}
     >
       <NextItemCard itemId={localPlayer.nextItemId} isCaught={isCaught} />
 
-      <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
+      <div className="flex min-w-[200px] flex-1 flex-col gap-1.5 landscape:min-w-0 landscape:flex-none">
         <div className="h-3.5 w-full overflow-hidden rounded-full border-2 border-[#8B5A2B] bg-[#E4DEC9]">
           <div
             ref={barRef}
@@ -78,7 +78,7 @@ export function ThrowControlDock() {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
         icon={isCaught ? <AlertTriangle size={22} /> : <Send size={22} strokeWidth={2.5} />}
-        className="h-[60px] w-full shrink-0 touch-none select-none sm:w-56"
+        className="h-[60px] w-full shrink-0 touch-none select-none sm:w-56 landscape:min-h-[72px] landscape:w-full landscape:flex-1 landscape:max-h-36"
         style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
       >
         {translate(lang, isCaught ? 'hud.caughtLocked' : 'hud.holdToThrow')}

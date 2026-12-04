@@ -94,7 +94,9 @@
     "holdToThrow": "ধরে রাখো = মারো",
     "releaseToCancel": "ছেড়ে দিলে থামবে",
     "caughtLocked": "কট খেয়েছ! পরের রাউন্ডের অপেক্ষা করো",
-    "rotateHint": "ভালোভাবে খেলতে ফোনটি আড়াআড়ি (Landscape) করো"
+    "rotateHint": "ভালোভাবে খেলতে ফোনটি আড়াআড়ি (Landscape) করো",
+    "enterFullscreen": "পূর্ণস্ক্রিন চালু করো",
+    "exitFullscreen": "পূর্ণস্ক্রিন বন্ধ করো"
   },
   "teacherBubbles": {
     "fakeout1": "পিছনে কে কথা বলে?!",

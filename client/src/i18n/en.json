@@ -94,7 +94,9 @@
     "holdToThrow": "HOLD TO THROW",
     "releaseToCancel": "Release early to cancel",
     "caughtLocked": "Caught! Wait for next round",
-    "rotateHint": "Rotate phone to landscape for the best classroom view"
+    "rotateHint": "Rotate phone to landscape for the best classroom view",
+    "enterFullscreen": "Enter Fullscreen",
+    "exitFullscreen": "Exit Fullscreen"
   },
   "teacherBubbles": {
     "fakeout1": "Who whispered back there?!",
